@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Télia, livraison de repas à Bamako">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/img/ecran-accueil-480.webp" imagesrcset="assets/img/ecran-accueil-480.webp 480w, assets/img/ecran-accueil-720.webp 720w" imagesizes="(min-width: 1000px) 262px, (min-width: 600px) 234px, 188px">
-<link rel="stylesheet" href="assets/site.css?v=6">
+<link rel="stylesheet" href="assets/site.css?v=7">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Télia","url":"https://telia-mali.com/","logo":"https://telia-mali.com/assets/img/logo.png","slogan":"Vos plats, plus près de vous","taxID":"025061470F","address":{"@type":"PostalAddress","addressLocality":"Bamako","addressCountry":"ML"},"contactPoint":{"@type":"ContactPoint","telephone":"+223 73 78 79 80","contactType":"customer support","availableLanguage":"French"}}
@@ -51,6 +51,8 @@
   <symbol id="i-bouclier" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
   <symbol id="i-plan" viewBox="0 0 24 24"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16"/><path d="M16 6v16"/></symbol>
   <symbol id="i-haut" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-couverts" viewBox="0 0 24 24"><path d="M7 2v20"/><path d="M4 2v6a3 3 0 0 0 6 0V2"/><path d="M17 22V2c-2.2 1.6-3.5 4.4-3.5 8.2 0 1.7 1.1 2.8 3.5 2.8"/></symbol>
+  <symbol id="i-boutique" viewBox="0 0 24 24"><path d="M3 9l1.6-5h14.8L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 11.6V21h14v-9.4"/><path d="M10 21v-5h4v5"/></symbol>
   <symbol id="i-telephone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
 </svg>
 
@@ -99,7 +101,7 @@
         <ul class="atouts entree" style="--i:4">
           <li><span class="puce-icone"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg></span>Paiement 100&nbsp;% mobile</li>
           <li><span class="puce-icone"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg></span>Suivi en direct</li>
-          <li><span class="puce-icone"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg></span>Entreprise malienne</li>
+          <li><span class="drapeau-mali" aria-hidden="true"></span>Entreprise malienne</li>
         </ul>
       </div>
 
@@ -151,6 +153,39 @@
     </div>
   </div>
 
+  <!-- Pour qui ? -->
+  <section class="section section-publics" id="pour-qui" aria-labelledby="titre-pour-qui">
+    <div class="conteneur">
+      <div class="titre-section centre" data-revele>
+        <p class="surtitre">Pour qui&nbsp;?</p>
+        <h2 id="titre-pour-qui">Une appli, trois façons d'en profiter.</h2>
+      </div>
+      <div class="publics">
+        <a class="public public-client" href="#comment" data-revele>
+          <span class="public-icone"><svg class="icone" aria-hidden="true"><use href="#i-couverts"/></svg></span>
+          <span class="public-qui">Vous avez faim&nbsp;?</span>
+          <strong>Pour les clients</strong>
+          <span class="public-texte">Commandez dans les restaurants de Bamako et suivez votre livreur jusqu'à votre porte.</span>
+          <span class="public-lien">Comment ça marche <svg class="icone" aria-hidden="true"><use href="#i-fleche"/></svg></span>
+        </a>
+        <a class="public public-resto" href="#restaurants" data-revele style="--d:1">
+          <span class="public-icone"><svg class="icone" aria-hidden="true"><use href="#i-boutique"/></svg></span>
+          <span class="public-qui">Vous avez un restaurant&nbsp;?</span>
+          <strong>Pour les restaurants</strong>
+          <span class="public-texte">Plus de clients, 0&nbsp;% de commission au lancement, et votre argent chaque jour.</span>
+          <span class="public-lien">Espace restaurants <svg class="icone" aria-hidden="true"><use href="#i-fleche"/></svg></span>
+        </a>
+        <a class="public public-livreur" href="#livreurs" data-revele style="--d:2">
+          <span class="public-icone"><svg class="icone" aria-hidden="true"><use href="#i-scooter"/></svg></span>
+          <span class="public-qui">Vous voulez livrer&nbsp;?</span>
+          <strong>Pour les livreurs</strong>
+          <span class="public-texte">Vos horaires, votre gain affiché avant d'accepter, et votre argent chaque jour.</span>
+          <span class="public-lien">Espace livreurs <svg class="icone" aria-hidden="true"><use href="#i-fleche"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- Comment ça marche -->
   <section class="section" id="comment" aria-labelledby="titre-comment">
     <div class="conteneur">
@@ -185,7 +220,7 @@
           <li class="etape" data-etape="1">
             <span class="etape-num">02</span>
             <h3>Dites comment vous l'aimez</h3>
-            <p>Saignant, sans oignon, sauce à part&nbsp;: le restaurant voit votre demande tout de suite.</p>
+            <p>Bien pimenté, sans oignon, sauce à part&nbsp;: le restaurant voit votre demande tout de suite.</p>
             <div class="etape-visuel">
               <div class="telephone"><div class="telephone-cadre"><div class="telephone-ecran">
                 <img src="assets/img/ecran-choix-480.webp" srcset="assets/img/ecran-choix-480.webp 480w, assets/img/ecran-choix-720.webp 720w" sizes="216px" width="480" height="1067" alt="Écran du plat : cuisson, suppléments et ingrédients à retirer" loading="lazy">
@@ -226,7 +261,7 @@
           <div class="b-visuel" aria-hidden="true">
             <div class="maquette-champ">
               <span class="maquette-etiquette">Comment vous trouver&nbsp;?</span>
-              <p class="maquette-saisie"><span data-saisie='["En face de la pharmacie, portail bleu","Derrière la mosquée, maison jaune","Près du marché, deuxième rue à gauche"]'>En face de la pharmacie, portail bleu</span><span class="curseur"></span></p>
+              <p class="maquette-saisie"><span data-saisie='["En face de la pharmacie, portail bleu","Derrière la mosquée, maison jaune","Près du terrain de foot, deuxième carré à gauche"]'>En face de la pharmacie, portail bleu</span><span class="curseur"></span></p>
             </div>
           </div>
         </article>
@@ -282,10 +317,10 @@
         <article class="carte-bento b-demande" data-revele style="--d:1">
           <span class="pastille-icone orange"><svg class="icone" aria-hidden="true"><use href="#i-crayon"/></svg></span>
           <h3>Demande spéciale</h3>
-          <p>Saignant, sans oignon, sauce à part&nbsp;: votre demande s'affiche en orange chez le restaurant.</p>
+          <p>Bien pimenté, sans oignon, sauce à part&nbsp;: votre demande s'affiche en orange chez le restaurant.</p>
           <div class="b-visuel" aria-hidden="true">
             <span class="titre-demande">!&nbsp;Demande spéciale</span>
-            <div class="puces"><span class="puce speciale">Saignant</span><span class="puce speciale">Sans oignon</span><span class="puce speciale">Sauce à part</span></div>
+            <div class="puces"><span class="puce speciale">Bien pimenté</span><span class="puce speciale">Sans oignon</span><span class="puce speciale">Sauce à part</span></div>
           </div>
         </article>
 
@@ -321,7 +356,7 @@
   <section class="section section-sombre" id="restaurants" aria-labelledby="titre-restaurants">
     <div class="conteneur partenaire">
       <div class="partenaire-texte" data-revele>
-        <p class="surtitre">Restaurants</p>
+        <p class="espace espace-resto"><span class="espace-icone"><svg class="icone" aria-hidden="true"><use href="#i-boutique"/></svg></span>Espace restaurants</p>
         <h2 id="titre-restaurants">Plus de clients, sans changer votre cuisine.</h2>
         <p class="chapo">Vous cuisinez. Télia s'occupe de la commande, du paiement et de la livraison.</p>
         <div class="chiffres">
@@ -352,18 +387,18 @@
   </section>
 
   <!-- Livreurs -->
-  <section class="section" id="livreurs" aria-labelledby="titre-livreurs">
+  <section class="section section-livreurs" id="livreurs" aria-labelledby="titre-livreurs">
     <div class="conteneur partenaire partenaire-inverse">
       <div class="partenaire-visuel" data-revele>
         <span class="anneau clair" aria-hidden="true"></span>
         <div class="telephone"><div class="telephone-cadre"><div class="telephone-ecran">
           <img src="assets/img/ecran-livreur-480.webp" srcset="assets/img/ecran-livreur-480.webp 480w, assets/img/ecran-livreur-720.webp 720w" sizes="(min-width: 1000px) 272px, (min-width: 600px) 244px, 218px" width="480" height="1067" alt="Écran du livreur : la course en cours et le gain" loading="lazy">
         </div></div></div>
-        <div class="gain" aria-hidden="true"><small>Votre gain</small><strong>1&nbsp;200&nbsp;FCFA</strong></div>
+        <div class="gain" aria-hidden="true"><small>Votre gain, pourboire compris</small><strong>2&nbsp;200&nbsp;FCFA</strong></div>
         <div class="gain bas" aria-hidden="true"><small>Trajet</small><strong>~10&nbsp;min</strong></div>
       </div>
       <div class="partenaire-texte" data-revele style="--d:1">
-        <p class="surtitre">Livreurs</p>
+        <p class="espace espace-livreur"><span class="espace-icone"><svg class="icone" aria-hidden="true"><use href="#i-scooter"/></svg></span>Espace livreurs</p>
         <h2 id="titre-livreurs">Livrez quand vous voulez.</h2>
         <p class="chapo">Vous passez en ligne quand vous êtes prêt. Vous voyez votre gain avant d'accepter une course.</p>
         <div class="tuiles">
@@ -493,7 +528,7 @@
   <div class="conteneur pied-grille">
     <div class="pied-marque">
       <img src="assets/img/logo-blanc.webp" alt="Télia" width="480" height="151" loading="lazy">
-      <p>Vos plats, plus près de vous. Entreprise malienne, établie à Bamako.</p>
+      <p>Vos plats, plus près de vous. <span class="drapeau-mali" aria-hidden="true"></span>Entreprise malienne, établie à Bamako.</p>
     </div>
     <nav class="pied-col" aria-labelledby="pied-site">
       <h2 id="pied-site">Télia</h2>
@@ -516,11 +551,11 @@
   </div>
   <div class="conteneur pied-bas">
     <span>© <span data-annee>2026</span> Télia · <span class="insecable">RCCM ML-BKO-01-2026-A-06970</span> · <span class="insecable">NIF 025061470F</span></span>
-    <span>Site v6</span>
+    <span>Site v7</span>
   </div>
 </footer>
 
 <a class="retour-haut" href="#contenu" aria-label="Revenir en haut de la page"><svg class="icone" aria-hidden="true"><use href="#i-haut"/></svg></a>
-<script src="assets/site.js?v=6" defer></script>
+<script src="assets/site.js?v=7" defer></script>
 </body>
 </html>

@@ -281,6 +281,14 @@ strong { font-weight: 700; }
 .atouts li { display: inline-flex; align-items: center; gap: 9px; color: var(--encre-2); font-size: 15.5px; font-weight: 600; }
 .puce-icone { display: grid; place-items: center; width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--vert-100); color: var(--vert-700); }
 .puce-icone .icone { width: 15px; height: 15px; stroke-width: 3; }
+/* Drapeau du Mali (vert, or, rouge), dessiné en CSS : aucune image à charger. */
+.drapeau-mali {
+  display: inline-block; flex: none; vertical-align: -2px;
+  width: 26px; height: 18px; border-radius: 4px;
+  background: linear-gradient(90deg, #14B53A 0 33.34%, #FCD116 33.34% 66.67%, #CE1126 66.67%);
+  box-shadow: 0 1px 2px rgba(8, 40, 24, .18), inset 0 0 0 1px rgba(0, 0, 0, .06);
+}
+.pied-marque .drapeau-mali { width: 21px; height: 14px; margin-right: 7px; border-radius: 3px; vertical-align: -1px; }
 @media (max-width: 520px) { .heros-actions .bouton { width: 100%; } }
 
 .entree { opacity: 0; transform: translateY(18px); animation: entree .9s var(--courbe) forwards; animation-delay: calc(var(--i, 0) * 110ms + 60ms); }
@@ -626,7 +634,77 @@ strong { font-weight: 700; }
   .b-trouver .b-visuel, .b-paiement .b-visuel { margin-top: 0; padding-top: 0; }
 }
 
+/* ---------- 10 bis. Pour qui ? (clients, restaurants, livreurs) ---------- */
+.publics { display: grid; gap: 16px; }
+@media (min-width: 900px) { .publics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; } }
+.public {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 26px 24px 24px;
+  border-radius: var(--rayon-l);
+  background: #fff;
+  color: var(--encre);
+  text-decoration: none;
+  box-shadow: var(--ombre-s), inset 0 0 0 1px var(--bord);
+  transition: translate .25s var(--courbe), box-shadow .25s var(--courbe);
+}
+.public:hover { color: var(--encre); translate: 0 -4px; box-shadow: var(--ombre), inset 0 0 0 1px var(--bord-2); }
+.public:focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; }
+.public-icone { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 12px; border-radius: 18px; background: var(--vert-100); color: var(--vert-700); }
+.public-icone .icone { width: 29px; height: 29px; }
+.public-qui { color: var(--gris); font-size: 15.5px; font-weight: 700; }
+.public strong { font-size: clamp(1.45rem, 1.1rem + 1vw, 1.8rem); font-weight: 800; line-height: 1.15; letter-spacing: -.03em; }
+.public-texte { color: var(--encre-2); font-size: 16px; line-height: 1.5; }
+.public-lien { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 16px; color: var(--vert-700); font-size: 15.5px; font-weight: 800; }
+.public-lien .icone { width: 18px; height: 18px; transition: transform .25s var(--courbe); }
+.public:hover .public-lien .icone { transform: translateX(4px); }
+.public-resto {
+  background:
+    radial-gradient(90% 80% at 100% 0%, rgba(25, 163, 80, .4), rgba(25, 163, 80, 0) 60%),
+    var(--vert-900);
+  color: #E8F3EC;
+  box-shadow: var(--ombre);
+}
+.public-resto:hover { color: #E8F3EC; box-shadow: var(--ombre-l); }
+.public-resto .public-icone { background: rgba(255, 201, 40, .16); color: var(--jaune); }
+.public-resto .public-qui { color: rgba(232, 243, 236, .78); }
+.public-resto strong { color: #fff; }
+.public-resto .public-texte { color: rgba(232, 243, 236, .9); }
+.public-resto .public-lien { color: var(--jaune); }
+.public-livreur {
+  background:
+    radial-gradient(90% 80% at 100% 0%, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0) 60%),
+    var(--jaune);
+  color: var(--vert-950);
+  box-shadow: 0 2px 6px rgba(122, 86, 0, .08), 0 16px 36px -12px rgba(122, 86, 0, .38);
+}
+.public-livreur:hover { color: var(--vert-950); box-shadow: 0 6px 16px rgba(122, 86, 0, .12), 0 30px 60px -24px rgba(122, 86, 0, .5); }
+.public-livreur .public-icone { background: rgba(255, 255, 255, .6); color: var(--vert-800); }
+.public-livreur .public-qui { color: rgba(6, 38, 25, .78); }
+.public-livreur .public-texte { color: var(--vert-950); }
+.public-livreur .public-lien { color: var(--vert-800); }
+
+/* Étiquette d'une partie : « Espace restaurants », « Espace livreurs » */
+.espace {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 6px 18px 6px 6px;
+  border-radius: 999px;
+  font-size: 15.5px; font-weight: 800; letter-spacing: .01em;
+}
+.espace-icone { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 50%; }
+.espace-icone .icone { width: 20px; height: 20px; }
+.espace-resto { background: var(--jaune); color: var(--vert-950); }
+.espace-resto .espace-icone { background: var(--vert-900); color: var(--jaune); }
+.espace-livreur { background: var(--vert-700); color: #fff; }
+.espace-livreur .espace-icone { background: var(--jaune); color: var(--vert-900); }
+
 /* ---------- 11. Restaurants et livreurs ---------- */
+.section-livreurs {
+  overflow: hidden;
+  background:
+    radial-gradient(70% 60% at 0% 0%, rgba(255, 201, 40, .42), rgba(255, 201, 40, 0) 62%),
+    radial-gradient(60% 60% at 100% 100%, rgba(25, 163, 80, .12), rgba(25, 163, 80, 0) 60%),
+    var(--jaune-pale);
+}
 .section-sombre {
   overflow: hidden;
   background:
@@ -703,6 +781,8 @@ strong { font-weight: 700; }
 .tuile strong { display: block; margin-top: 12px; font-size: 17px; line-height: 1.3; }
 .tuile > span:last-child { display: block; margin-top: 3px; color: var(--gris); font-size: 15px; line-height: 1.45; }
 @media (max-width: 420px) { .tuiles { grid-template-columns: 1fr; } .chiffres { grid-template-columns: 1fr; } }
+/* Sur téléphone, l'étiquette « Espace livreurs » et le titre viennent avant le téléphone, comme pour les restaurants. */
+@media (max-width: 999.98px) { .partenaire-inverse .partenaire-texte { order: -1; } }
 @media (min-width: 600px) { .partenaire-visuel .telephone { --l: 260px; } .partenaire-visuel { min-height: 600px; } }
 @media (min-width: 1000px) {
   .partenaire { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 64px; }
