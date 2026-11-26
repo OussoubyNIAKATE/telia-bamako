@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Paiement · Télia</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0E4B2F">
+<meta name="color-scheme" content="light">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/img/favicon-48.png">
+<link rel="stylesheet" href="../assets/site.css?v=6">
+</head>
+<body class="page-paiement">
+<!-- Page de retour après un paiement chez Wave ou Orange Money (adresse https demandée par les prestataires).
+     Elle reçoit ?etat=ok, ?etat=erreur ou ?etat=annule. Elle ne fait rien d'autre que dire de revenir dans l'appli :
+     c'est le serveur qui confirme le paiement, jamais cette page. -->
+<main class="paiement" id="contenu">
+  <img class="paiement-logo" src="../assets/img/logo.webp" alt="Télia" width="480" height="151">
+  <div class="paiement-carte" id="carte" data-etat="inconnu" role="status">
+    <span class="paiement-icone" aria-hidden="true">
+      <svg class="icone" data-pour="inconnu" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+      <svg class="icone" data-pour="ok" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>
+      <svg class="icone" data-pour="echec" viewBox="0 0 24 24"><path d="M12 7v6"/><path d="M12 17h.01"/></svg>
+    </span>
+    <h1 id="titre">Revenez dans l'appli Télia</h1>
+    <p id="texte">Elle affiche où en sont votre paiement et votre commande.</p>
+  </div>
+</main>
+<script>
+  (function () {
+    var trouve = /[?&]etat=([^&#]*)/i.exec(location.search);
+    var etat = '';
+    try { etat = trouve ? decodeURIComponent(trouve[1]).toLowerCase() : ''; } catch (e) { etat = ''; }
+    var carte = document.getElementById('carte');
+    var titre = document.getElementById('titre');
+    var texte = document.getElementById('texte');
+    if (etat === 'ok') {
+      carte.setAttribute('data-etat', 'ok');
+      titre.textContent = 'Paiement terminé';
+      texte.textContent = 'Revenez dans l\'appli Télia : votre commande s\'y affiche.';
+    } else if (etat === 'erreur' || etat === 'annule') {
+      carte.setAttribute('data-etat', 'echec');
+      titre.textContent = 'Le paiement n\'a pas abouti';
+      texte.textContent = 'Revenez dans l\'appli Télia pour réessayer. Aucune commande n\'est partie.';
+    }
+    document.title = titre.textContent + ' · Télia';
+  })();
+</script>
+</body>
+</html>

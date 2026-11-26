@@ -1,246 +1,359 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Politique de confidentialité Télia</title>
-  <meta name="description" content="Quelles données Télia collecte, pourquoi, avec qui elles sont partagées, combien de temps nous les gardons et comment les supprimer.">
-  <meta name="robots" content="index,follow">
-  <style>
-    :root { --vert:#0e4b2f; --texte:#16211b; --gris:#56635c; --fond:#f6f6f4; --bord:#dfe4e0; --clair:#e8f1ec; }
-    * { box-sizing: border-box; }
-    body { margin:0; font-family: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-           font-size:18px; line-height:1.55; color:var(--texte); background:var(--fond); }
-    header { background:var(--vert); color:#fff; padding:22px 16px; }
-    header .marque { font-size:26px; font-weight:800; margin:0; }
-    header p { margin:4px 0 0; opacity:.9; font-size:16px; }
-    main { max-width:720px; margin:0 auto; padding:8px 16px 48px; }
-    h1 { font-size:26px; line-height:1.25; margin:26px 0 6px; }
-    h2 { font-size:21px; margin:0 0 10px; }
-    h3 { font-size:17px; margin:14px 0 4px; color:var(--vert); }
-    .carte { background:#fff; border:1px solid var(--bord); border-radius:16px; padding:18px; margin:16px 0; }
-    .resume { background:var(--clair); border:1px solid #cfe0d6; border-radius:16px; padding:16px 18px; margin:16px 0; }
-    ul { padding-left:22px; margin:8px 0; }
-    li { margin:6px 0; }
-    p { margin:8px 0; }
-    .petit { color:var(--gris); font-size:15px; }
-    a { color:var(--vert); font-weight:600; }
-    table { width:100%; border-collapse:collapse; font-size:16px; margin:8px 0; }
-    th, td { text-align:left; vertical-align:top; padding:8px 6px; border-bottom:1px solid var(--bord); }
-    th { color:var(--vert); }
-    .defile { overflow-x:auto; }
-    footer { text-align:center; color:var(--gris); font-size:14px; padding:0 16px 32px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Politique de confidentialité · Télia</title>
+<meta name="description" content="Quelles données Télia collecte, pourquoi, avec qui elles sont partagées, combien de temps nous les gardons et comment les supprimer.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0E4B2F">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://oussoubyniakate.github.io/telia-bamako/confidentialite/">
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/img/icone-192.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Télia">
+<meta property="og:title" content="Politique de confidentialité · Télia">
+<meta property="og:description" content="Quelles données Télia utilise, pourquoi, et comment vous gardez la main dessus.">
+<meta property="og:url" content="https://oussoubyniakate.github.io/telia-bamako/confidentialite/">
+<meta property="og:image" content="https://oussoubyniakate.github.io/telia-bamako/assets/img/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/site.css?v=6">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <header>
-    <p class="marque">Télia</p>
-    <p>Vos plats, plus près de vous</p>
-  </header>
+<a class="lien-evitement" href="#contenu">Aller au contenu</a>
+<div class="barre-lecture" aria-hidden="true"><span></span></div>
 
-  <main>
-    <h1>Politique de confidentialité</h1>
-    <p class="petit">Dernière mise à jour : 18 novembre 2026</p>
-    <p>
-      Télia est une application de livraison de repas au Mali. Elle met en relation des
-      <strong>clients</strong>, des <strong>restaurants</strong> et des <strong>livreurs</strong>.
-      Cette page explique, simplement, quelles informations nous utilisons, pourquoi, et comment
-      vous gardez la main dessus.
-    </p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-fermer" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+  <symbol id="i-haut" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-calendrier" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+  <symbol id="i-utilisateur" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="i-fichier" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8M16 17H8M10 9H8"/></symbol>
+  <symbol id="i-cible" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+  <symbol id="i-oeil" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></symbol>
+  <symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-bouclier" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-cadenas" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-ecran" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-age" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></symbol>
+  <symbol id="i-actualiser" viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/></symbol>
+  <symbol id="i-epingle" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-corbeille" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6M14 11v6"/></symbol>
+</svg>
 
-    <div class="resume">
-      <strong>En bref</strong>
-      <ul>
-        <li>Nous ne vendons pas vos données. Nous n'affichons aucune publicité.</li>
-        <li>Votre position n'est utilisée que pour livrer : celle du livreur pendant une course, la vôtre seulement quand vous la demandez.</li>
-        <li>Vous pouvez supprimer votre compte vous-même, depuis l'application ou depuis la page
-          <a href="../suppression-compte/">Supprimer mon compte</a>.</li>
-      </ul>
-    </div>
+<header class="entete">
+  <div class="conteneur entete-interieur">
+    <a class="marque" href="../" aria-label="Télia, accueil"><img src="../assets/img/logo.webp" alt="Télia" width="480" height="151"></a>
+    <nav class="nav-principale" aria-label="Menu principal">
+      <a href="../">Accueil</a>
+      <a class="actif" href="./" aria-current="page">Confidentialité</a>
+      <a href="../suppression-compte/">Supprimer mon compte</a>
+      <a href="../#questions">Questions</a>
+    </nav>
+    <a class="bouton bouton-principal bouton-petit" href="../#prevenu">Être prévenu</a>
+    <button class="bouton-menu" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu">
+      <svg class="icone icone-ouvrir" aria-hidden="true"><use href="#i-menu"/></svg>
+      <svg class="icone icone-fermer" aria-hidden="true"><use href="#i-fermer"/></svg>
+    </button>
+  </div>
+</header>
+<nav class="menu-mobile" id="menu-mobile" aria-label="Menu">
+  <a href="../">Accueil <svg class="icone" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+  <a href="../suppression-compte/">Supprimer mon compte <svg class="icone" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+  <a href="../#questions">Questions <svg class="icone" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+  <a class="bouton bouton-principal" href="../#prevenu">Être prévenu au lancement</a>
+</nav>
 
-    <section class="carte">
-      <h2>Qui est responsable de vos données</h2>
-      <p>
-        <strong>Télia</strong>, entreprise individuelle établie à Bamako (Mali). Pour nous joindre :
-        écrivez-nous sur WhatsApp au <strong>+223 73 78 79 80</strong>, ou ouvrez l'application, onglet
-        Profil, puis « Contacter le support ».
+<main id="contenu">
+  <section class="page-titre">
+    <div class="trame" aria-hidden="true"></div>
+    <div class="conteneur">
+      <nav class="fil" aria-label="Vous êtes ici"><a href="../">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Politique de confidentialité</span></nav>
+      <p class="surtitre">Vos données</p>
+      <h1>Politique de confidentialité</h1>
+      <p class="date-maj"><svg class="icone" aria-hidden="true"><use href="#i-calendrier"/></svg>Dernière mise à jour&nbsp;: 26 novembre 2026</p>
+      <p class="chapo">
+        Télia est une application de livraison de repas au Mali. Elle met en relation des
+        <strong>clients</strong>, des <strong>restaurants</strong> et des <strong>livreurs</strong>.
+        Cette page explique, simplement, quelles informations nous utilisons, pourquoi, et comment
+        vous gardez la main dessus.
       </p>
-    </section>
-
-    <section class="carte">
-      <h2>Les informations que nous recevons</h2>
-
-      <h3>Pour tout le monde</h3>
-      <ul>
-        <li><strong>Votre compte</strong> : prénom, nom, civilité (M. ou Mme), numéro de téléphone (il sert à vous
-          connecter), numéro WhatsApp et mot de passe. Le mot de passe est protégé : nous ne pouvons pas le lire.
-          Votre adresse e-mail est facultative.</li>
-        <li><strong>Votre téléphone</strong> : un identifiant technique qui permet de vous envoyer des notifications
-          (nouvelle commande, livraison en route…). Nous ne collectons rien d'autre sur votre appareil.</li>
-        <li><strong>Vos messages au support</strong> : messages écrits, et messages vocaux. Le micro ne s'allume que
-          lorsque vous touchez le bouton pour enregistrer un message vocal.</li>
-      </ul>
-
-      <h3>Si vous êtes client</h3>
-      <ul>
-        <li><strong>Vos adresses de livraison</strong> : le texte de l'adresse et, si vous touchez « utiliser ma
-          position », votre position à ce moment-là. Nous ne suivons pas votre position en continu.</li>
-        <li><strong>Vos commandes</strong> : ce qui a été commandé, les montants, l'adresse, le code promo utilisé,
-          l'aide « Comment vous trouver ? » que vous avez écrite, le suivi de la livraison et le code de livraison.</li>
-        <li><strong>Votre panier</strong> : le restaurant, le nombre d'articles, le montant et les dates (pas le détail
-          des plats), pour comprendre où des commandes se perdent. Gardé 90 jours.</li>
-        <li><strong>Vos avis, favoris et notifications.</strong></li>
-        <li><strong>Votre paiement</strong> : le moyen choisi (par exemple Orange Money), le montant et une référence.
-          Le paiement se fait chez le prestataire : Télia ne voit jamais votre code secret ni votre numéro de carte.</li>
-      </ul>
-
-      <h3>Si vous êtes restaurant</h3>
-      <ul>
-        <li>Le nom et les informations de votre restaurant, votre carte (plats, prix, photos), vos horaires et vos
-          réponses aux avis.</li>
-        <li>Les personnes de votre équipe qui ont accès au restaurant, et l'historique des changements de la carte
-          (qui a changé quoi, et quand).</li>
-      </ul>
-
-      <h3>Si vous êtes livreur</h3>
-      <ul>
-        <li><strong>Votre dossier</strong> : type et numéro de votre pièce d'identité, photos recto et verso de la
-          pièce, une photo de vous (selfie), votre véhicule et sa plaque. Il sert à vérifier votre identité avant de vous
-          confier des courses.</li>
-        <li><strong>Des photos de contrôle</strong> : de temps en temps, nous pouvons vous demander une nouvelle photo
-          de vous pour vérifier que c'est bien vous qui livrez.</li>
-        <li><strong>Votre position</strong> : l'application la demande quand vous passez en ligne. Pendant une course,
-          votre position est envoyée régulièrement (environ toutes les 8 secondes) pour que le client voie où vous êtes
-          (une notification reste affichée tant que c'est le cas). Nous gardons seulement
-          <strong>la dernière position</strong> de la course, jamais l'historique de votre trajet, et elle est effacée
-          dès que la commande est livrée ou annulée. Sans course, votre position n'est pas suivie.</li>
-        <li>Les chartes que vous avez acceptées, votre état « en ligne » et vos gains.</li>
-        <li>Parfois une <strong>photo de la commande</strong> laissée devant la porte, comme preuve de livraison.</li>
-      </ul>
-    </section>
-
-    <section class="carte">
-      <h2>Pourquoi nous les utilisons</h2>
-      <ul>
-        <li>Créer votre compte et vous permettre de vous connecter.</li>
-        <li>Préparer, livrer et suivre les commandes, calculer les frais de livraison selon la distance.</li>
-        <li>Vous joindre, ou permettre au restaurant et au livreur de vous joindre, pendant une commande.</li>
-        <li>Encaisser les paiements et calculer ce qui revient aux restaurants et aux livreurs.</li>
-        <li>Vérifier l'identité des livreurs, et protéger les clients, les restaurants et les livreurs contre la fraude et les abus.</li>
-        <li>Afficher les avis et les notes, qui aident les autres à choisir.</li>
-        <li>Vous envoyer les notifications utiles à votre commande, et répondre au support.</li>
-      </ul>
-      <p>
-        Nous ne vendons pas vos données et nous n'affichons pas de publicité. Votre adresse e-mail, si vous en donnez
-        une, sert aux reçus et aux informations sur le service. Nous ne vous enverrons de la publicité par e-mail ou par
-        message qu'après vous l'avoir demandé et avec votre accord.
-      </p>
-    </section>
-
-    <section class="carte">
-      <h2>Qui voit quoi</h2>
-      <ul>
-        <li>Le <strong>restaurant</strong> voit votre prénom, le contenu de la commande et la demande particulière que
-          vous avez écrite.</li>
-        <li>Le <strong>livreur</strong> voit votre prénom, l'adresse de livraison, l'aide « Comment vous trouver ? » et le
-          contenu de la commande.</li>
-        <li>Le restaurant et le livreur peuvent vous appeler seulement pendant la commande et un court moment après la
-          livraison. Chaque demande de numéro est notée.</li>
-        <li>Le <strong>client</strong> voit la position du livreur pendant la livraison de sa commande.</li>
-        <li>Les autres clients voient vos avis avec votre <strong>prénom</strong> seulement.</li>
-        <li>Le restaurant et le livreur ne voient jamais les frais de service de Télia ni votre moyen de paiement.</li>
-        <li>L'<strong>équipe Télia</strong> peut consulter un compte pour aider ou arbitrer un problème. Les décisions
-          importantes sont enregistrées, et un assistant d'équipe n'a que des droits limités. Les documents d'un livreur
-          ne sont lisibles que par l'équipe.</li>
-      </ul>
-    </section>
-
-    <section class="carte">
-      <h2>Les services que nous utilisons</h2>
-      <p>Pour faire fonctionner l'application, nous faisons appel à :</p>
-      <ul>
-        <li><strong>Supabase</strong> : stockage sécurisé de vos données et de vos fichiers. Elles sont hébergées en
-          Europe (Paris, France).</li>
-        <li><strong>Google Firebase</strong> : envoi des notifications sur votre téléphone. L'identifiant de votre
-          téléphone et le texte de la notification passent par ce service.</li>
-        <li><strong>OpenStreetMap</strong> : affichage des cartes et recherche d'adresses. Le texte d'une adresse que vous
-          tapez peut lui être envoyé pour la situer sur la carte.</li>
-        <li><strong>Orange Money</strong> (puis d'autres services de paiement mobile, comme Wave et Moov Money) : pour
-          encaisser les paiements. Ils reçoivent ce qu'il faut pour traiter votre paiement et nous confirmer qu'il est
-          fait.</li>
-        <li><strong>WhatsApp</strong>, si vous nous écrivez ou si nous vous écrivons par ce moyen.</li>
-      </ul>
-      <p class="petit">
-        Chacun reçoit uniquement ce dont il a besoin pour son travail. Nous n'utilisons aucun outil de publicité ni de
-        statistiques sur vos habitudes.
-      </p>
-      <p class="petit">
-        Vos données sont hébergées en France alors que Télia travaille au Mali : cela fait partie du fonctionnement de
-        l'application.
-      </p>
-    </section>
-
-    <section class="carte">
-      <h2>Combien de temps nous les gardons</h2>
-      <div class="defile">
-        <table>
-          <tr><th>Information</th><th>Durée</th></tr>
-          <tr><td>Votre compte (nom, numéros, adresses, favoris, notifications, messages au support)</td><td>Tant que votre compte existe. <strong>Effacés</strong> quand vous le supprimez.</td></tr>
-          <tr><td>Dossier du livreur (pièce d'identité, photos, selfie, véhicule) et photos de contrôle</td><td>Tant que le compte existe. <strong>Effacés</strong> quand le livreur supprime son compte, y compris les fichiers.</td></tr>
-          <tr><td>Position du livreur</td><td>Une seule position par course, <strong>effacée</strong> dès la fin de la course.</td></tr>
-          <tr><td>Suivi des paniers</td><td>90 jours.</td></tr>
-          <tr><td>Commandes, montants, avis, messages d'une commande, utilisation des codes promo, références de paiement</td><td>Conservés <strong>sans votre nom</strong> après la suppression du compte : ils concernent aussi le restaurant et le livreur, qui doivent pouvoir justifier leur activité, et servent à la comptabilité.</td></tr>
-          <tr><td>Signalements sur une livraison</td><td>Conservés sans nom, pour la sécurité de tous.</td></tr>
-          <tr><td>Liste de refus</td><td>Le numéro de pièce d'identité d'une personne exclue pour fraude grave peut être gardé, pour l'empêcher de se réinscrire.</td></tr>
-          <tr><td>Journal des décisions de l'équipe</td><td>Conservé : il ne se corrige pas, pour garantir que personne n'abuse de ses droits.</td></tr>
-        </table>
+      <h2 class="etiquette-bref">En bref</h2>
+      <div class="en-bref">
+        <div class="en-bref-carte"><span class="pastille-icone"><svg class="icone" aria-hidden="true"><use href="#i-bouclier"/></svg></span><p>Nous ne vendons pas vos données. Nous n'affichons aucune publicité.</p></div>
+        <div class="en-bref-carte"><span class="pastille-icone jaune"><svg class="icone" aria-hidden="true"><use href="#i-epingle"/></svg></span><p>Votre position n'est utilisée que pour livrer&nbsp;: celle du livreur pendant une course, la vôtre seulement quand vous la demandez.</p></div>
+        <div class="en-bref-carte"><span class="pastille-icone rouge"><svg class="icone" aria-hidden="true"><use href="#i-corbeille"/></svg></span><p>Vous pouvez supprimer votre compte vous-même, depuis l'application ou depuis la page <a href="../suppression-compte/">Supprimer mon compte</a>.</p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="carte">
-      <h2>Vos droits et vos choix</h2>
-      <ul>
-        <li><strong>Voir et corriger</strong> vos informations : dans l'application, onglet Profil (ou Réglages pour un
-          restaurant).</li>
-        <li><strong>Recevoir une copie</strong> de vos données : dans l'application, « Supprimer mon compte », puis
-          « Recevoir une copie de mes données ».</li>
-        <li><strong>Supprimer</strong> votre compte et vos données : dans l'application, ou depuis la page
-          <a href="../suppression-compte/">Supprimer mon compte</a>.</li>
-        <li><strong>Refuser la position</strong> : dans les réglages de votre téléphone. Un livreur a besoin de la
-          position pour recevoir des courses.</li>
-        <li><strong>Couper les notifications</strong> : dans les réglages de votre téléphone.</li>
-        <li><strong>Une question ou une plainte</strong> : écrivez-nous (voir plus haut). Vous pouvez aussi vous adresser à
-          l'autorité malienne chargée de la protection des données personnelles (APDP).</li>
-      </ul>
-    </section>
+  <div class="conteneur doc">
+    <aside class="sommaire" aria-label="Sommaire">
+      <details open>
+        <summary>Sommaire <svg class="icone" aria-hidden="true"><use href="#i-chevron"/></svg></summary>
+        <ol>
+          <li><a href="#responsable">Qui est responsable</a></li>
+          <li><a href="#informations">Les informations reçues</a></li>
+          <li><a href="#utilisation">Pourquoi nous les utilisons</a></li>
+          <li><a href="#qui-voit">Qui voit quoi</a></li>
+          <li><a href="#services">Les services utilisés</a></li>
+          <li><a href="#duree">Combien de temps</a></li>
+          <li><a href="#droits">Vos droits et vos choix</a></li>
+          <li><a href="#securite">Sécurité</a></li>
+          <li><a href="#site">Ce site internet</a></li>
+          <li><a href="#age">Âge minimum</a></li>
+          <li><a href="#changements">Changements</a></li>
+        </ol>
+      </details>
+    </aside>
 
-    <section class="carte">
-      <h2>Sécurité</h2>
-      <p>
-        Vos données sont transmises de façon chiffrée. Chaque personne ne peut voir que ce qui la concerne : un client ne
-        voit que ses commandes, un restaurant que celles de son établissement, et les documents d'un livreur ne sont
-        lisibles que par l'équipe. Aucun système n'étant parfait, nous vous conseillons un mot de passe que vous
-        n'utilisez pas ailleurs. Si un problème de sécurité touchait vos données, nous vous préviendrions.
-      </p>
-    </section>
+    <div class="doc-contenu">
+      <section class="bloc" id="responsable" aria-labelledby="t-responsable">
+        <div class="bloc-titre"><span class="pastille-icone"><svg class="icone" aria-hidden="true"><use href="#i-utilisateur"/></svg></span><h2 id="t-responsable">Qui est responsable de vos données</h2></div>
+        <p>
+          <strong>Télia</strong>, entreprise individuelle établie à Bamako (Mali), inscrite au registre du commerce sous le numéro
+          <span class="insecable">ML-BKO-01-2026-A-06970</span> (NIF&nbsp;: 025061470F). Pour nous joindre&nbsp;:
+          écrivez-nous sur WhatsApp au <strong>+223&nbsp;73&nbsp;78&nbsp;79&nbsp;80</strong>, ou ouvrez l'application, onglet
+          Profil, puis «&nbsp;Contacter le support&nbsp;».
+        </p>
+      </section>
 
-    <section class="carte">
-      <h2>Âge minimum</h2>
-      <p>
-        Télia est réservée aux personnes de 18 ans et plus. Nous ne collectons pas sciemment les informations de
-        mineurs. Si vous pensez qu'un mineur s'est inscrit, écrivez-nous : nous supprimerons son compte.
-      </p>
-    </section>
+      <section class="bloc" id="informations" aria-labelledby="t-informations">
+        <div class="bloc-titre"><span class="pastille-icone"><svg class="icone" aria-hidden="true"><use href="#i-fichier"/></svg></span><h2 id="t-informations">Les informations que nous recevons</h2></div>
 
-    <section class="carte">
-      <h2>Changements</h2>
-      <p>
-        Si cette politique change, la date en haut de cette page change aussi. Pour un changement important, nous vous
-        prévenons dans l'application.
-      </p>
-    </section>
-  </main>
+        <h3>Pour tout le monde</h3>
+        <ul>
+          <li><strong>Votre compte</strong>&nbsp;: prénom, nom, civilité (M. ou Mme), numéro de téléphone (il sert à vous
+            connecter), numéro WhatsApp et mot de passe. Le mot de passe est protégé&nbsp;: nous ne pouvons pas le lire.
+            Vous pouvez aussi donner votre adresse e-mail.</li>
+          <li><strong>Votre téléphone</strong>&nbsp;: un identifiant technique qui permet de vous envoyer des notifications
+            (par exemple&nbsp;: nouvelle commande, livraison en route). Nous ne collectons rien d'autre sur votre appareil.</li>
+          <li><strong>Vos messages au support</strong>&nbsp;: messages écrits, et messages vocaux. Le micro ne s'allume que
+            lorsque vous touchez le bouton pour enregistrer un message vocal.</li>
+        </ul>
 
-  <footer>Télia · Bamako, Mali</footer>
+        <h3>Si vous êtes client</h3>
+        <ul>
+          <li><strong>Vos adresses de livraison</strong>&nbsp;: le texte de l'adresse et, si vous touchez «&nbsp;utiliser ma
+            position&nbsp;», votre position à ce moment-là. Nous ne suivons pas votre position en continu.</li>
+          <li><strong>Vos commandes</strong>&nbsp;: ce qui a été commandé, les montants, l'adresse, le code promo utilisé,
+            l'aide «&nbsp;Comment vous trouver&nbsp;?&nbsp;» que vous avez écrite, le suivi de la livraison et le code de livraison.</li>
+          <li><strong>Votre panier</strong>&nbsp;: le restaurant, le nombre d'articles, le montant et les dates (pas le détail
+            des plats), pour comprendre où des commandes se perdent. Gardé 90 jours.</li>
+          <li><strong>Vos avis, favoris et notifications.</strong></li>
+          <li><strong>Votre paiement</strong>&nbsp;: le moyen choisi (par exemple Orange Money), le montant et une référence.
+            Le paiement se fait chez le prestataire&nbsp;: Télia ne voit jamais votre code secret ni votre numéro de carte.</li>
+        </ul>
+
+        <h3>Si vous êtes restaurant</h3>
+        <ul>
+          <li>Le nom et les informations de votre restaurant, votre carte (plats, prix, photos), vos horaires et vos
+            réponses aux avis.</li>
+          <li>Les personnes de votre équipe qui ont accès au restaurant, et l'historique des changements de la carte
+            (qui a changé quoi, et quand).</li>
+        </ul>
+
+        <h3>Si vous êtes livreur</h3>
+        <ul>
+          <li><strong>Votre dossier</strong>&nbsp;: type et numéro de votre pièce d'identité, photos recto et verso de la
+            pièce, une photo de vous (selfie), votre véhicule et sa plaque. Il sert à vérifier votre identité avant de vous
+            confier des courses.</li>
+          <li><strong>Des photos de contrôle</strong>&nbsp;: de temps en temps, nous pouvons vous demander une nouvelle photo
+            de vous pour vérifier que c'est bien vous qui livrez.</li>
+          <li><strong>Votre position</strong>&nbsp;: l'application la demande quand vous passez en ligne. Pendant une course,
+            votre position est envoyée régulièrement (environ toutes les 8 secondes) pour que le client voie où vous êtes
+            (une notification reste affichée tant que c'est le cas). Nous gardons seulement
+            <strong>la dernière position</strong> de la course, jamais l'historique de votre trajet, et elle est effacée
+            dès que la commande est livrée ou annulée. Sans course, votre position n'est pas suivie.</li>
+          <li>Les chartes que vous avez acceptées, votre état «&nbsp;en ligne&nbsp;» et vos gains.</li>
+          <li>Parfois une <strong>photo de la commande</strong> laissée devant la porte, comme preuve de livraison.</li>
+        </ul>
+      </section>
+
+      <section class="bloc" id="utilisation" aria-labelledby="t-utilisation">
+        <div class="bloc-titre"><span class="pastille-icone"><svg class="icone" aria-hidden="true"><use href="#i-cible"/></svg></span><h2 id="t-utilisation">Pourquoi nous les utilisons</h2></div>
+        <ul>
+          <li>Créer votre compte et vous permettre de vous connecter.</li>
+          <li>Préparer, livrer et suivre les commandes, calculer les frais de livraison selon la distance.</li>
+          <li>Vous joindre, ou permettre au restaurant et au livreur de vous joindre, pendant une commande.</li>
+          <li>Encaisser les paiements et calculer ce qui revient aux restaurants et aux livreurs.</li>
+          <li>Vérifier l'identité des livreurs, et protéger les clients, les restaurants et les livreurs contre la fraude et les abus.</li>
+          <li>Afficher les avis et les notes, qui aident les autres à choisir.</li>
+          <li>Vous envoyer les notifications utiles à votre commande, et répondre au support.</li>
+        </ul>
+        <p>
+          Nous ne vendons pas vos données et nous n'affichons pas de publicité. Votre adresse e-mail, si vous en donnez
+          une, sert aux reçus et aux informations sur le service. Nous ne vous enverrons de la publicité par e-mail ou par
+          message qu'après vous l'avoir demandé et avec votre accord.
+        </p>
+      </section>
+
+      <section class="bloc" id="qui-voit" aria-labelledby="t-qui-voit">
+        <div class="bloc-titre"><span class="pastille-icone"><svg class="icone" aria-hidden="true"><use href="#i-oeil"/></svg></span><h2 id="t-qui-voit">Qui voit quoi</h2></div>
+        <ul>
+          <li>Le <strong>restaurant</strong> voit votre prénom, le contenu de la commande et la demande particulière que
+            vous avez écrite.</li>
+          <li>Le <strong>livreur</strong> voit votre prénom, l'adresse de livraison, l'aide «&nbsp;Comment vous trouver&nbsp;?&nbsp;» et le
+            contenu de la commande.</li>
+          <li>Le restaurant et le livreur peuvent vous appeler seulement pendant la commande et un court moment après la
+            livraison. Chaque demande de numéro est notée.</li>
+          <li>Le <strong>client</strong> voit la position du livreur pendant la livraison de sa commande.</li>
+          <li>Les autres clients voient vos avis avec votre <strong>prénom</strong> seulement.</li>
+          <li>Le restaurant et le livreur ne voient jamais les frais de service de Télia ni votre moyen de paiement.</li>
+          <li>L'<strong>équipe Télia</strong> peut consulter un compte pour aider ou arbitrer un problème. Les décisions
+            importantes sont enregistrées, et un assistant d'équipe n'a que des droits limités. Les documents d'un livreur
+            ne sont lisibles que par l'équipe.</li>
+        </ul>
+      </section>
+
+      <section class="bloc" id="services" aria-labelledby="t-services">
+        <div class="bloc-titre"><span class="pastille-icone"><svg class="icone" aria-hidden="true"><use href="#i-globe"/></svg></span><h2 id="t-services">Les services que nous utilisons</h2></div>
+        <p>Pour faire fonctionner l'application, nous faisons appel à&nbsp;:</p>
+        <ul>
+          <li><strong>Supabase</strong>&nbsp;: stockage sécurisé de vos données et de vos fichiers. Elles sont hébergées en
+            Europe (Paris, France).</li>
+          <li><strong>Google Firebase</strong>&nbsp;: envoi des notifications sur votre téléphone. L'identifiant de votre
+            téléphone et le texte de la notification passent par ce service.</li>
+          <li><strong>OpenStreetMap</strong>&nbsp;: affichage des cartes et recherche d'adresses. Le texte d'une adresse que vous
+            tapez peut lui être envoyé pour la situer sur la carte.</li>
+          <li><strong>Have I Been Pwned</strong>&nbsp;: vérifier qu'un nouveau mot de passe n'a pas déjà été volé sur un autre
+            site. Votre mot de passe ne quitte jamais votre téléphone&nbsp;: seul un court morceau de son empreinte est envoyé,
+            et ce service ne peut pas savoir quel mot de passe a été vérifié.</li>
+          <li><strong>Orange Money</strong> (puis d'autres services de paiement mobile, comme Wave et Moov Money)&nbsp;: pour
+            encaisser les paiements. Ils reçoivent ce qu'il faut pour traiter votre paiement et nous confirmer qu'il est
+            fait.</li>
+          <li><strong>WhatsApp</strong>, si vous nous écrivez ou si nous vous écrivons par ce moyen.</li>
+        </ul>
+        <p class="note">
+          Chacun reçoit uniquement ce dont il a besoin pour son travail. Nous n'utilisons aucun outil de publicité ni de
+          statistiques sur vos habitudes.
+        </p>
+        <p class="note">
+          Vos données sont hébergées en France alors que Télia travaille au Mali&nbsp;: cela fait partie du fonctionnement de
+          l'application.
+        </p>
+      </section>
+
+      <section class="bloc" id="duree" aria-labelledby="t-duree">
+        <div class="bloc-titre"><span class="pastille-icone"><svg class="icone" aria-hidden="true"><use href="#i-horloge"/></svg></span><h2 id="t-duree">Combien de temps nous les gardons</h2></div>
+        <table class="tableau-duree">
+          <thead><tr><th scope="col">Information</th><th scope="col">Durée</th></tr></thead>
+          <tbody>
+            <tr><td data-libelle="Information">Votre compte (nom, numéros, adresses, favoris, notifications, messages au support)</td><td data-libelle="Durée">Tant que votre compte existe. <strong>Effacés</strong> quand vous le supprimez.</td></tr>
+            <tr><td data-libelle="Information">Dossier du livreur (pièce d'identité, photos, selfie, véhicule) et photos de contrôle</td><td data-libelle="Durée">Tant que le compte existe. <strong>Effacés</strong> quand le livreur supprime son compte, y compris les fichiers.</td></tr>
+            <tr><td data-libelle="Information">Position du livreur</td><td data-libelle="Durée">Une seule position par course, <strong>effacée</strong> dès la fin de la course.</td></tr>
+            <tr><td data-libelle="Information">Suivi des paniers</td><td data-libelle="Durée">90 jours.</td></tr>
+            <tr><td data-libelle="Information">Commandes, montants, avis, messages d'une commande, utilisation des codes promo, références de paiement</td><td data-libelle="Durée">Conservés <strong>sans votre nom</strong> après la suppression du compte&nbsp;: ils concernent aussi le restaurant et le livreur, qui doivent pouvoir justifier leur activité, et servent à la comptabilité.</td></tr>
+            <tr><td data-libelle="Information">Signalements sur une livraison</td><td data-libelle="Durée">Conservés sans nom, pour la sécurité de tous.</td></tr>
+            <tr><td data-libelle="Information">Liste de refus</td><td data-libelle="Durée">Le numéro de pièce d'identité d'une personne exclue pour fraude grave peut être gardé, pour l'empêcher de se réinscrire.</td></tr>
+            <tr><td data-libelle="Information">Journal des décisions de l'équipe</td><td data-libelle="Durée">Conservé&nbsp;: il ne se corrige pas, pour garantir que personne n'abuse de ses droits.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="bloc" id="droits" aria-labelledby="t-droits">
+        <div class="bloc-titre"><span class="pastille-icone"><svg class="icone" aria-hidden="true"><use href="#i-bouclier"/></svg></span><h2 id="t-droits">Vos droits et vos choix</h2></div>
+        <ul>
+          <li><strong>Voir et corriger</strong> vos informations&nbsp;: dans l'application, onglet Profil (ou Réglages pour un
+            restaurant).</li>
+          <li><strong>Recevoir une copie</strong> de vos données&nbsp;: dans l'application, «&nbsp;Supprimer mon compte&nbsp;», puis
+            «&nbsp;Recevoir une copie de mes données&nbsp;».</li>
+          <li><strong>Supprimer</strong> votre compte et vos données&nbsp;: dans l'application, ou depuis la page
+            <a href="../suppression-compte/">Supprimer mon compte</a>.</li>
+          <li><strong>Refuser la position</strong>&nbsp;: dans les réglages de votre téléphone. Un livreur a besoin de la
+            position pour recevoir des courses.</li>
+          <li><strong>Couper les notifications</strong>&nbsp;: dans les réglages de votre téléphone.</li>
+          <li><strong>Une question ou une plainte</strong>&nbsp;: écrivez-nous (voir plus haut). Vous pouvez aussi vous adresser à
+            l'autorité malienne chargée de la protection des données personnelles (APDP).</li>
+        </ul>
+      </section>
+
+      <section class="bloc" id="securite" aria-labelledby="t-securite">
+        <div class="bloc-titre"><span class="pastille-icone"><svg class="icone" aria-hidden="true"><use href="#i-cadenas"/></svg></span><h2 id="t-securite">Sécurité</h2></div>
+        <p>
+          Vos données sont transmises de façon chiffrée. Chaque personne ne peut voir que ce qui la concerne&nbsp;: un client ne
+          voit que ses commandes, un restaurant que celles de son établissement, et les documents d'un livreur ne sont
+          lisibles que par l'équipe. Aucun système n'étant parfait, nous vous conseillons un mot de passe que vous
+          n'utilisez pas ailleurs. À l'inscription et quand vous changez de mot de passe, l'application vérifie qu'il n'a
+          pas déjà été volé sur un autre site. Si un problème de sécurité touchait vos données, nous vous préviendrions.
+        </p>
+      </section>
+
+      <section class="bloc" id="site" aria-labelledby="t-site">
+        <div class="bloc-titre"><span class="pastille-icone"><svg class="icone" aria-hidden="true"><use href="#i-ecran"/></svg></span><h2 id="t-site">Ce site internet</h2></div>
+        <p>
+          Ce site présente Télia. Il ne dépose aucun cookie et n'utilise aucun outil de statistiques.
+        </p>
+        <p>
+          Le formulaire «&nbsp;Être prévenu au lancement&nbsp;» n'enregistre rien sur le site&nbsp;: il ouvre WhatsApp avec votre
+          message, et c'est vous qui choisissez de l'envoyer. Nous recevons alors votre nom, votre numéro et votre profil
+          (client, restaurateur, livreur ou autre), pour vous prévenir de l'ouverture. Vous pouvez nous demander de les
+          effacer à tout moment.
+        </p>
+        <p>
+          Le site est hébergé par GitHub (Microsoft). GitHub enregistre l'adresse IP des visiteurs pour la sécurité du site.
+        </p>
+      </section>
+
+      <section class="bloc" id="age" aria-labelledby="t-age">
+        <div class="bloc-titre"><span class="pastille-icone"><svg class="icone" aria-hidden="true"><use href="#i-age"/></svg></span><h2 id="t-age">Âge minimum</h2></div>
+        <p>
+          Télia est réservée aux personnes de 18 ans et plus. Nous ne collectons pas sciemment les informations de
+          mineurs. Si vous pensez qu'un mineur s'est inscrit, écrivez-nous&nbsp;: nous supprimerons son compte.
+        </p>
+      </section>
+
+      <section class="bloc" id="changements" aria-labelledby="t-changements">
+        <div class="bloc-titre"><span class="pastille-icone"><svg class="icone" aria-hidden="true"><use href="#i-actualiser"/></svg></span><h2 id="t-changements">Changements</h2></div>
+        <p>
+          Si cette politique change, la date en haut de cette page change aussi. Pour un changement important, nous vous
+          prévenons dans l'application.
+        </p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="pied">
+  <div class="conteneur pied-grille">
+    <div class="pied-marque">
+      <img src="../assets/img/logo-blanc.webp" alt="Télia" width="480" height="151" loading="lazy">
+      <p>Vos plats, plus près de vous. Entreprise malienne, établie à Bamako.</p>
+    </div>
+    <nav class="pied-col" aria-labelledby="pied-site">
+      <h2 id="pied-site">Télia</h2>
+      <a href="../#comment">Comment ça marche</a>
+      <a href="../#restaurants">Restaurants</a>
+      <a href="../#livreurs">Livreurs</a>
+      <a href="../#questions">Questions</a>
+    </nav>
+    <nav class="pied-col" aria-labelledby="pied-infos">
+      <h2 id="pied-infos">Informations</h2>
+      <a href="./" aria-current="page">Politique de confidentialité</a>
+      <a href="../suppression-compte/">Supprimer mon compte</a>
+      <a href="../mentions-legales/">Mentions légales</a>
+    </nav>
+    <div class="pied-col">
+      <h2>Contact</h2>
+      <a href="https://wa.me/22373787980" data-texte="Bonjour Télia, j'ai une question sur mes données.">WhatsApp : +223&nbsp;73&nbsp;78&nbsp;79&nbsp;80</a>
+      <span>Bamako, Mali</span>
+    </div>
+  </div>
+  <div class="conteneur pied-bas">
+    <span>© <span data-annee>2026</span> Télia · <span class="insecable">RCCM ML-BKO-01-2026-A-06970</span> · <span class="insecable">NIF 025061470F</span></span>
+    <span>Site v6</span>
+  </div>
+</footer>
+
+<a class="retour-haut" href="#contenu" aria-label="Revenir en haut de la page"><svg class="icone" aria-hidden="true"><use href="#i-haut"/></svg></a>
+<script src="../assets/site.js?v=6" defer></script>
 </body>
 </html>
