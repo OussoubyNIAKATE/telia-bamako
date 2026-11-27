@@ -290,6 +290,28 @@
     });
   });
 
+  // Après l'envoi d'un formulaire : « Merci », et le bouton vert qui ouvre WhatsApp avec le message prêt.
+  function afficherEnvoi(conteneur, texte, essaiAuto) {
+    conteneur.hidden = false;
+    conteneur.innerHTML = '';
+    var p = document.createElement('p');
+    p.textContent = 'Merci' + NBSP + '! Touchez le bouton vert, puis «' + NBSP + 'Envoyer' + NBSP + '» dans WhatsApp.';
+    var a = document.createElement('a');
+    a.className = 'bouton bouton-whatsapp bouton-plein';
+    a.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(texte);
+    a.rel = 'noopener';
+    a.textContent = 'Ouvrir WhatsApp';
+    a.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      if (dansAppli) { montrerGuide(); return; }
+      ouvrirWhatsApp(texte);
+    });
+    conteneur.appendChild(p);
+    conteneur.appendChild(a);
+    conteneur.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'center' });
+    if (essaiAuto) setTimeout(function () { ouvrirWhatsApp(texte); }, 100);
+  }
+
   /* 13. Formulaire « Être prévenu au lancement » */
   var form = $('#formulaire-prevenu');
   if (form) {
@@ -335,26 +357,7 @@
       return 'Bonjour, je souhaite être prévenu(e) au lancement de Télia.\nNom : ' + nom + '\nTéléphone : ' + tel + '\nJe suis : ' + qui;
     };
 
-    var montrerResultat = function (texte, essaiAuto) {
-      resultat.hidden = false;
-      resultat.innerHTML = '';
-      var p = document.createElement('p');
-      p.textContent = 'Merci' + NBSP + '! Touchez le bouton vert, puis «' + NBSP + 'Envoyer' + NBSP + '» dans WhatsApp.';
-      var a = document.createElement('a');
-      a.className = 'bouton bouton-whatsapp bouton-plein';
-      a.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(texte);
-      a.rel = 'noopener';
-      a.textContent = 'Ouvrir WhatsApp';
-      a.addEventListener('click', function (ev) {
-        ev.preventDefault();
-        if (dansAppli) { montrerGuide(); return; }
-        ouvrirWhatsApp(texte);
-      });
-      resultat.appendChild(p);
-      resultat.appendChild(a);
-      resultat.scrollIntoView({ behavior: reduit ? 'auto' : 'smooth', block: 'center' });
-      if (essaiAuto) setTimeout(function () { ouvrirWhatsApp(texte); }, 100);
-    };
+    var montrerResultat = function (texte, essaiAuto) { afficherEnvoi(resultat, texte, essaiAuto); };
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -402,5 +405,75 @@
       if (section && !location.hash) sansAnimation(function () { section.scrollIntoView({ block: 'start' }); });
       if (dansAppli) montrerGuide();
     }
+  }
+
+  /* 14. Formulaire « Inscrire mon restaurant » (page restaurant/)
+     Comme le formulaire de l'accueil : rien n'est enregistré, WhatsApp s'ouvre avec la demande prête. */
+  var formResto = $('#formulaire-restaurant');
+  if (formResto) {
+    var resultatResto = $('#resultat-resto');
+    var champsResto = [
+      { champ: $('#champ-r-resto'), entree: $('#r-resto'), cle: 'rs' },
+      { champ: $('#champ-r-quartier'), entree: $('#r-quartier'), cle: 'rq' },
+      { champ: $('#champ-r-nom'), entree: $('#r-nom'), cle: 'rn' },
+      { champ: $('#champ-r-tel'), entree: $('#r-tel'), cle: 'rt', tel: true }
+    ];
+    var valide = function (c) {
+      var v = c.entree.value;
+      return c.tel ? v.replace(/\D/g, '').length >= 8 : v.trim().length >= 2;
+    };
+    var essaiResto = false;
+    var verifierResto = function () {
+      var tout = true;
+      champsResto.forEach(function (c) {
+        var ok = valide(c);
+        c.champ.classList.toggle('erreur', !ok);
+        if (ok) c.entree.removeAttribute('aria-invalid'); else c.entree.setAttribute('aria-invalid', 'true');
+        if (!ok) tout = false;
+      });
+      return tout;
+    };
+    // Après un premier essai, le message disparaît dès que la saisie est bonne
+    champsResto.forEach(function (c) { c.entree.addEventListener('input', function () { if (essaiResto) verifierResto(); }); });
+
+    var demandeResto = function (d) {
+      return 'Bonjour Télia, je veux inscrire mon restaurant.\nRestaurant : ' + d.rs + '\nQuartier : ' + d.rq +
+        '\nMon nom : ' + d.rn + '\nMon numéro : ' + d.rt;
+    };
+
+    formResto.addEventListener('submit', function (e) {
+      e.preventDefault();
+      essaiResto = true;
+      if (!verifierResto()) {
+        var premier = $('.champ.erreur input', formResto);
+        if (premier) premier.focus();
+        return;
+      }
+      var d = {};
+      champsResto.forEach(function (c) { d[c.cle] = c.entree.value.trim(); });
+      var texte = demandeResto(d);
+      if (dansAppli) {
+        // Les réponses suivent dans l'adresse, après « # » (jamais envoyées à un serveur)
+        try {
+          var params = champsResto.map(function (c) { return c.cle + '=' + encodeURIComponent(d[c.cle]); }).join('&');
+          history.replaceState(null, '', location.pathname + location.search + '#' + params);
+        } catch (err) { /* rien */ }
+        afficherEnvoi(resultatResto, texte, false);
+        montrerGuide();
+        return;
+      }
+      afficherEnvoi(resultatResto, texte, true);
+    });
+
+    // Retour du petit navigateur (« Ouvrir dans le navigateur ») : les réponses sont après « # »
+    try {
+      var hr = new URLSearchParams(location.hash.replace(/^#/, ''));
+      if (hr.get('rs') && hr.get('rq') && hr.get('rn') && hr.get('rt')) {
+        var dr = { rs: hr.get('rs'), rq: hr.get('rq'), rn: hr.get('rn'), rt: hr.get('rt') };
+        champsResto.forEach(function (c) { c.entree.value = dr[c.cle]; });
+        history.replaceState(null, '', location.pathname + location.search);
+        afficherEnvoi(resultatResto, demandeResto(dr), false);
+      }
+    } catch (err) { /* rien */ }
   }
 })();
