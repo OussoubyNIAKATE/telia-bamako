@@ -241,8 +241,8 @@
     }
     var lignes = [
       ['guide-titre', 'Une petite étape pour continuer'],
-      ['guide-etape', '1. Touchez les 3 points en haut à droite ↑'],
-      ['guide-etape', '2. Touchez «' + NBSP + 'Ouvrir dans le navigateur' + NBSP + '»'],
+      ['guide-etape', '1. Appuyez sur les 3 points en haut à droite ↑'],
+      ['guide-etape', '2. Appuyez sur «' + NBSP + 'Ouvrir dans le navigateur' + NBSP + '»'],
       ['guide-note', 'C\'est rapide. Ensuite WhatsApp s\'ouvre avec votre message.']
     ];
     lignes.forEach(function (l) {
@@ -295,7 +295,7 @@
     conteneur.hidden = false;
     conteneur.innerHTML = '';
     var p = document.createElement('p');
-    p.textContent = 'Merci' + NBSP + '! Touchez le bouton vert, puis «' + NBSP + 'Envoyer' + NBSP + '» dans WhatsApp.';
+    p.textContent = 'Merci' + NBSP + '! Appuyez sur le bouton vert, puis sur «' + NBSP + 'Envoyer' + NBSP + '» dans WhatsApp.';
     var a = document.createElement('a');
     a.className = 'bouton bouton-whatsapp bouton-plein';
     a.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(texte);
