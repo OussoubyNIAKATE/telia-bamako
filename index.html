@@ -23,10 +23,10 @@
 <meta property="og:image:alt" content="Télia, livraison de repas à Bamako">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/img/ecran-accueil-480.webp" imagesrcset="assets/img/ecran-accueil-480.webp 480w, assets/img/ecran-accueil-720.webp 720w" imagesizes="(min-width: 1000px) 262px, (min-width: 600px) 234px, 188px">
-<link rel="stylesheet" href="assets/site.css?v=9">
+<link rel="stylesheet" href="assets/site.css?v=10">
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"Télia","url":"https://telia-mali.com/","logo":"https://telia-mali.com/assets/img/logo.png","slogan":"Vos plats, plus près de vous","taxID":"025061470F","address":{"@type":"PostalAddress","addressLocality":"Bamako","addressCountry":"ML"},"contactPoint":{"@type":"ContactPoint","telephone":"+223 73 78 79 80","contactType":"customer support","availableLanguage":"French"}}
+{"@context":"https://schema.org","@type":"Organization","name":"Télia","url":"https://telia-mali.com/","logo":"https://telia-mali.com/assets/img/logo.png","slogan":"Vos plats, plus près de vous","taxID":"025061470F","address":{"@type":"PostalAddress","addressLocality":"Bamako","addressCountry":"ML"},"contactPoint":{"@type":"ContactPoint","telephone":"+223 73 78 79 80","contactType":"customer support","email":"contact@telia-mali.com","availableLanguage":"French"}}
 </script>
 </head>
 <body>
@@ -42,7 +42,7 @@
   <symbol id="i-horloge" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
   <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
-  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></symbol><symbol id="i-enveloppe" viewBox="0 0 24 24"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></symbol>
   <symbol id="i-coeur" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
   <symbol id="i-cadeau" viewBox="0 0 24 24"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></symbol>
   <symbol id="i-billet" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></symbol>
@@ -475,8 +475,9 @@
             <li><span class="coche"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg></span>Ce site n'enregistre rien.</li>
           </ul>
           <div class="contact-direct">
-            <p>Une question&nbsp;? Écrivez-nous sur WhatsApp.</p>
+            <p>Une question&nbsp;? Écrivez-nous sur WhatsApp ou par e-mail.</p>
             <a class="lien-whatsapp" href="https://wa.me/22373787980" data-texte="Bonjour Télia, j'ai une question."><svg class="icone" aria-hidden="true"><use href="#i-message"/></svg>+223&nbsp;73&nbsp;78&nbsp;79&nbsp;80</a>
+            <div><a class="lien-email" href="mailto:contact@telia-mali.com"><svg class="icone" aria-hidden="true"><use href="#i-enveloppe"/></svg>contact@telia-mali.com</a></div>
           </div>
           <p class="bientot"><svg class="icone" aria-hidden="true"><use href="#i-mobile"/></svg>Bientôt sur Google Play</p>
         </div>
@@ -548,16 +549,17 @@
     <div class="pied-col">
       <h2>Contact</h2>
       <a class="lien-whatsapp" href="https://wa.me/22373787980" data-texte="Bonjour Télia, j'ai une question.">WhatsApp : +223&nbsp;73&nbsp;78&nbsp;79&nbsp;80</a>
+      <a href="mailto:contact@telia-mali.com">E-mail : contact@telia-mali.com</a>
       <span>Bamako, Mali</span>
     </div>
   </div>
   <div class="conteneur pied-bas">
     <span>© <span data-annee>2026</span> Télia · <span class="insecable">RCCM ML-BKO-01-2026-A-06970</span> · <span class="insecable">NIF 025061470F</span></span>
-    <span>Site v9</span>
+    <span>Site v10</span>
   </div>
 </footer>
 
 <a class="retour-haut" href="#contenu" aria-label="Revenir en haut de la page"><svg class="icone" aria-hidden="true"><use href="#i-haut"/></svg></a>
-<script src="assets/site.js?v=9" defer></script>
+<script src="assets/site.js?v=10" defer></script>
 </body>
 </html>
