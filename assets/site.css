@@ -616,6 +616,11 @@ strong { font-weight: 700; }
 .moyens { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .moyen { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--bord); color: var(--encre-2); font-size: 15px; font-weight: 600; }
 .moyen i { width: 10px; height: 10px; border-radius: 50%; background: var(--c, var(--vert-500)); }
+/* Petits téléphones (360 à 420 px) : les 4 moyens de paiement tiennent en 2 lignes de 2 (avant : 2, puis 1, puis 1). */
+@media (max-width: 420px) {
+  .moyens { gap: 6px; }
+  .moyen { gap: 7px; padding: 7px 11px; font-size: 14px; }
+}
 
 .coeur { display: inline-grid; place-items: center; width: 38px; height: 38px; color: var(--rouge); }
 .coeur .icone { width: 22px; height: 22px; fill: currentColor; stroke: none; animation: battre 1.6s ease-in-out infinite; }
