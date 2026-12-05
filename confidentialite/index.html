@@ -151,8 +151,14 @@
 
         <h3>Si vous êtes client</h3>
         <ul>
-          <li><strong>Vos adresses de livraison</strong>&nbsp;: le texte de l'adresse et, si vous appuyez sur «&nbsp;utiliser ma
-            position&nbsp;», votre position à ce moment-là. Nous ne suivons pas votre position en continu.</li>
+          <li><strong>Vos adresses de livraison</strong>&nbsp;: le texte de l'adresse, son quartier, l'indication pour le
+            livreur et sa <strong>localisation</strong> sur la carte&nbsp;: l'endroit où vous posez l'épingle, ou votre
+            position à ce moment-là si vous appuyez sur «&nbsp;Oui, je suis ici&nbsp;». Nous ne suivons pas votre position en
+            continu.</li>
+          <li><strong>L'endroit où le livreur vous a trouvé</strong>&nbsp;: s'il vous a remis la commande à plus de
+            80&nbsp;mètres de la localisation de votre adresse, l'application vous propose de la remplacer par cet endroit
+            («&nbsp;Garder cette localisation&nbsp;?&nbsp;»). Elle ne change que si vous appuyez sur «&nbsp;Oui, la
+            garder&nbsp;». Sans réponse, cet endroit est <strong>effacé</strong> au bout de 48&nbsp;heures.</li>
           <li><strong>Vos commandes</strong>&nbsp;: ce qui a été commandé, les montants, l'adresse, le code promo utilisé,
             l'aide «&nbsp;Comment vous trouver&nbsp;?&nbsp;» que vous avez écrite, le suivi de la livraison et le code de livraison.</li>
           <li><strong>Votre panier</strong>&nbsp;: le restaurant, le nombre d'articles, le montant et les dates (pas le détail
@@ -189,7 +195,12 @@
             <strong>la dernière position</strong> de la course, jamais l'historique de votre trajet, et elle est effacée
             dès que la commande est livrée ou annulée. Sans course, votre position n'est pas suivie. Quand vous récupérez
             une commande, votre position à ce moment-là est aussi notée, pour vérifier que vous êtes bien au restaurant&nbsp;;
-            elle est effacée dès que la commande est livrée ou annulée.</li>
+            elle est effacée dès que la commande est livrée ou annulée. Une seule exception&nbsp;: si vous livrez avec le code
+            du client à plus de 80&nbsp;mètres de la localisation de son adresse, votre position à ce moment-là est proposée
+            au client pour corriger cette localisation, et gardée <strong>48&nbsp;heures au plus</strong>.</li>
+          <li>Ce que vous signalez sur une <strong>adresse difficile à trouver</strong>, et vos conseils pour trouver un
+            client&nbsp;: l'équipe Télia les lit, et peut les ajouter à l'adresse de ce client pour les prochains
+            livreurs.</li>
           <li>La charte et le <strong>contrat de livreur partenaire</strong> que vous avez acceptés (leur version et la date),
             votre état «&nbsp;en ligne&nbsp;» et vos gains.</li>
           <li>Le résultat du <strong>petit quiz</strong> sur les règles, fait avant l'envoi du dossier&nbsp;: vos réponses du
@@ -227,7 +238,9 @@
             contenu de la commande.</li>
           <li>Le restaurant et le livreur peuvent vous appeler seulement pendant la commande et un court moment après la
             livraison. Chaque demande de numéro est notée.</li>
-          <li>Le <strong>client</strong> voit la position du livreur pendant la livraison de sa commande.</li>
+          <li>Le <strong>client</strong> voit la position du livreur pendant la livraison de sa commande, et, à la livraison,
+            l'endroit où le livreur lui a remis la commande s'il est loin de la localisation de son adresse.</li>
+          <li>Les <strong>livreurs</strong> qui vous livrent ensuite voient l'indication de votre adresse.</li>
           <li>Si le livreur a mis sa <strong>photo pour les clients</strong>, le client la voit pendant sa commande, dès
             qu'un livreur est trouvé et jusqu'à la livraison (ou l'annulation). Seule une photo acceptée par l'équipe Télia
             est montrée. Les restaurants, les commerciaux et les autres clients ne la voient pas.</li>
@@ -283,7 +296,7 @@
             <tr><td data-libelle="Information">Dossier du livreur (pièce d'identité, photos, selfie, véhicule) et photos de contrôle</td><td data-libelle="Durée">Tant que le compte existe. Les photos d'un dossier refusé sont <strong>effacées</strong> 30&nbsp;jours après le refus&nbsp;; celles d'un ancien dossier, remplacé par un nouvel envoi, sont <strong>effacées</strong> aussi (le dernier dossier accepté reste). Une photo de contrôle vérifiée est <strong>effacée</strong> après 30&nbsp;jours, sauf si elle a montré une autre personne&nbsp;: elle est alors gardée, comme preuve, tant que le compte existe. Tout est <strong>effacé</strong> quand le livreur supprime son compte, y compris les fichiers.</td></tr>
             <tr><td data-libelle="Information">Photo du livreur pour les clients</td><td data-libelle="Durée">Tant que le livreur la garde. Il peut la retirer quand il veut&nbsp;: les clients ne la voient plus tout de suite. Une photo retirée ou remplacée est <strong>effacée</strong> la nuit suivante. Une photo refusée par l'équipe, ou retirée par elle plus tard, est <strong>effacée</strong> 30&nbsp;jours après. Une photo dont l'envoi n'a pas été terminé est <strong>effacée</strong> au bout d'un jour. Tout est <strong>effacé</strong> quand le livreur supprime son compte ou n'est plus livreur.</td></tr>
             <tr><td data-libelle="Information">Résultat du petit quiz du livreur</td><td data-libelle="Durée">Tant que le compte existe. <strong>Effacé</strong> quand le livreur supprime son compte.</td></tr>
-            <tr><td data-libelle="Information">Position du livreur</td><td data-libelle="Durée">La dernière position pendant la course, et celle notée à la récupération au restaurant&nbsp;: <strong>effacées</strong> dès que la commande est livrée ou annulée.</td></tr>
+            <tr><td data-libelle="Information">Position du livreur</td><td data-libelle="Durée">La dernière position pendant la course, et celle notée à la récupération au restaurant&nbsp;: <strong>effacées</strong> dès que la commande est livrée ou annulée. L'endroit de la livraison proposé au client («&nbsp;Garder cette localisation&nbsp;?&nbsp;»)&nbsp;: <strong>effacé</strong> dès sa réponse, et au plus tard 48&nbsp;heures après la livraison.</td></tr>
             <tr><td data-libelle="Information">Suivi des paniers</td><td data-libelle="Durée">90 jours.</td></tr>
             <tr><td data-libelle="Information">Commandes, montants, avis, messages d'une commande, utilisation des codes promo, références de paiement</td><td data-libelle="Durée">Conservés <strong>sans votre nom</strong> après la suppression du compte&nbsp;: ils concernent aussi le restaurant et le livreur, qui doivent pouvoir justifier leur activité, et servent à la comptabilité. Dans ces commandes, l'adresse est remplacée par le quartier, et la position, l'aide «&nbsp;Comment vous trouver&nbsp;?&nbsp;» et la photo de livraison sont <strong>effacées</strong>.</td></tr>
             <tr><td data-libelle="Information">Signalements sur une livraison</td><td data-libelle="Durée">Conservés sans nom, pour la sécurité de tous.</td></tr>
