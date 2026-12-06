@@ -20,8 +20,9 @@
 <meta property="og:url" content="https://telia-mali.com/mentions-legales/">
 <meta property="og:image" content="https://telia-mali.com/assets/img/partage.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/site.css?v=11">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="../assets/site.css?v=12">
+<!-- Apparitions au défilement : si site.js ne s'est pas lancé 3 s après, tout s'affiche sans animation. -->
+<script>(function (r) { r.classList.add('js'); setTimeout(function () { if (!window.teliaSitePret) { window.teliaSiteAbandon = true; r.classList.remove('js'); } }, 3000); })(document.documentElement);</script>
 </head>
 <body>
 <a class="lien-evitement" href="#contenu">Aller au contenu</a>
@@ -128,11 +129,11 @@
   </div>
   <div class="conteneur pied-bas">
     <span>© <span data-annee>2026</span> Télia · <span class="insecable">RCCM ML-BKO-01-2026-A-06970</span> · <span class="insecable">NIF 025061470F</span></span>
-    <span>Site v11</span>
+    <span>Site v12</span>
   </div>
 </footer>
 
 <a class="retour-haut" href="#contenu" aria-label="Revenir en haut de la page"><svg class="icone" aria-hidden="true"><use href="#i-haut"/></svg></a>
-<script src="../assets/site.js?v=11" defer></script>
+<script src="../assets/site.js?v=12" defer></script>
 </body>
 </html>

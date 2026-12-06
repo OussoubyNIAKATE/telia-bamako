@@ -23,8 +23,9 @@
 <meta property="og:image:alt" content="Télia, livraison de repas à Bamako">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/img/ecran-accueil-480.webp" imagesrcset="assets/img/ecran-accueil-480.webp 480w, assets/img/ecran-accueil-720.webp 720w" imagesizes="(min-width: 1000px) 262px, (min-width: 600px) 234px, 188px">
-<link rel="stylesheet" href="assets/site.css?v=11">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="assets/site.css?v=12">
+<!-- Apparitions au défilement : si site.js ne s'est pas lancé 3 s après, tout s'affiche sans animation. -->
+<script>(function (r) { r.classList.add('js'); setTimeout(function () { if (!window.teliaSitePret) { window.teliaSiteAbandon = true; r.classList.remove('js'); } }, 3000); })(document.documentElement);</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"Télia","url":"https://telia-mali.com/","logo":"https://telia-mali.com/assets/img/logo.png","slogan":"Vos plats, plus près de vous","taxID":"025061470F","address":{"@type":"PostalAddress","addressLocality":"Bamako","addressCountry":"ML"},"contactPoint":{"@type":"ContactPoint","telephone":"+223 73 78 79 80","contactType":"customer support","email":"contact@telia-mali.com","availableLanguage":"French"}}
 </script>
@@ -556,11 +557,11 @@
   </div>
   <div class="conteneur pied-bas">
     <span>© <span data-annee>2026</span> Télia · <span class="insecable">RCCM ML-BKO-01-2026-A-06970</span> · <span class="insecable">NIF 025061470F</span></span>
-    <span>Site v11</span>
+    <span>Site v12</span>
   </div>
 </footer>
 
 <a class="retour-haut" href="#contenu" aria-label="Revenir en haut de la page"><svg class="icone" aria-hidden="true"><use href="#i-haut"/></svg></a>
-<script src="assets/site.js?v=11" defer></script>
+<script src="assets/site.js?v=12" defer></script>
 </body>
 </html>

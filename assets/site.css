@@ -291,8 +291,10 @@ strong { font-weight: 700; }
 .pied-marque .drapeau-mali { width: 21px; height: 14px; margin-right: 7px; border-radius: 3px; vertical-align: -1px; }
 @media (max-width: 520px) { .heros-actions .bouton { width: 100%; } }
 
-.entree { opacity: 0; transform: translateY(18px); animation: entree .9s var(--courbe) forwards; animation-delay: calc(var(--i, 0) * 110ms + 60ms); }
-@keyframes entree { to { opacity: 1; transform: none; } }
+/* Visible par défaut : c'est l'animation qui part de l'état caché (« both »). Un navigateur sans animations
+   (vieux téléphone, Opera Mini) montre donc le haut de l'accueil tout de suite, au lieu d'une page blanche. */
+.entree { animation: entree .9s var(--courbe) both; animation-delay: calc(var(--i, 0) * 110ms + 60ms); }
+@keyframes entree { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
 /* Les trois téléphones en éventail */
 .heros-visuel { position: relative; height: 440px; perspective: 1400px; }
@@ -587,12 +589,12 @@ strong { font-weight: 700; }
 .puce.speciale { background: var(--orange-pale); box-shadow: none; color: var(--orange-texte); font-weight: 700; }
 .puce.choisie { background: var(--vert-700); box-shadow: none; color: #fff; }
 .titre-demande { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 10px; padding: 6px 12px; border-radius: 999px; background: var(--orange-pale); color: var(--orange-texte); font-size: 14px; font-weight: 800; }
-.js .b-demande .puce, .js .b-pourboire .puce { opacity: 0; transform: translateY(8px) scale(.96); }
-.b-demande.visible .puce, .b-pourboire.visible .puce { animation: sortir .5s var(--courbe) forwards; }
+.js .b-demande:not(.visible) .puce, .js .b-pourboire:not(.visible) .puce { opacity: 0; transform: translateY(8px) scale(.96); }
+.b-demande.visible .puce, .b-pourboire.visible .puce { animation: sortir .5s var(--courbe) both; }
 .b-demande.visible .puce:nth-child(2), .b-pourboire.visible .puce:nth-child(2) { animation-delay: .15s; }
 .b-demande.visible .puce:nth-child(3), .b-pourboire.visible .puce:nth-child(3) { animation-delay: .3s; }
 .b-demande.visible .puce:nth-child(4), .b-pourboire.visible .puce:nth-child(4) { animation-delay: .45s; }
-@keyframes sortir { to { opacity: 1; transform: none; } }
+@keyframes sortir { from { opacity: 0; transform: translateY(8px) scale(.96); } to { opacity: 1; transform: none; } }
 
 .maquette-payer {
   position: relative; overflow: hidden;
@@ -749,8 +751,7 @@ strong { font-weight: 700; }
   box-shadow: var(--ombre-l);
   color: var(--encre);
   line-height: 1.3;
-  opacity: 0;
-  transform: translate(-50%, -18px) scale(.97);
+  transform: translate(-50%, 0);
   animation: notifier 7s var(--courbe) infinite;
 }
 .notif strong { display: block; font-size: 15px; }
@@ -1094,7 +1095,7 @@ strong { font-weight: 700; }
   .bande-piste { animation: none; }
   .notif { animation: none; opacity: 1; transform: translate(-50%, 0); }
   .maquette-payer::after { display: none; }
-  .js .b-demande .puce, .js .b-pourboire .puce { opacity: 1; transform: none; }
+  .js .b-demande:not(.visible) .puce, .js .b-pourboire:not(.visible) .puce { opacity: 1; transform: none; }
   .marqueur { background-size: 100% .3em; }
 }
 

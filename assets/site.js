@@ -4,7 +4,8 @@
   'use strict';
 
   var racine = document.documentElement;
-  racine.classList.add('js');
+  // La page a pu renoncer aux apparitions (ce fichier arrivé trop tard) : alors tout reste visible.
+  if (!window.teliaSiteAbandon) racine.classList.add('js');
   var reduit = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   var NUM = '22373787980';
   var NBSP = ' ';
@@ -74,6 +75,8 @@
   } else {
     aReveler.forEach(function (el) { el.classList.add('visible'); });
   }
+  // Apparitions en place : le petit script en haut des pages n'a plus à tout montrer d'office.
+  window.teliaSitePret = true;
 
   /* 4. Lien du menu de la partie regardée */
   var liensNav = $$('.nav-principale a[href^="#"]');
