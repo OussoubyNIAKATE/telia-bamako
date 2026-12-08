@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Téléchargez Télia</title>
+<meta name="description" content="Vos plats livrés à Bamako, avec l'appli Télia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E4B2F">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Télia">
+<meta property="og:title" content="Télia · Livraison de repas à Bamako">
+<meta property="og:description" content="Vos plats livrés à Bamako, avec l'appli Télia.">
+<meta property="og:image" content="https://telia-mali.com/assets/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Télia, livraison de repas à Bamako">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Le code QR de l'affiche d'un restaurant, et le lien qu'il partage : https://telia-mali.com/r/?chez-karim-1a2b3c4d
+     (IMPRIMÉ sur des affiches : ne jamais changer cette adresse).
+     Télia installée : l'appli s'ouvre toute seule sur la carte, cette page ne sert pas (.well-known/assetlinks.json).
+     Sinon : cette page envoie au bon magasin. Le patron, 2026-12-08 : « j'ai besoin de téléchargements, pas de visites ». -->
+<script>
+  // LE JOUR DU LANCEMENT : mettre l'adresse d'un magasin dès que Télia y est ouverte à tout le monde. Avant, un client y
+  // lirait « appli introuvable » : tant que c'est vide, la page dit « bientôt ».
+  var GOOGLE_PLAY = ''; // 'https://play.google.com/store/apps/details?id=com.teliamali.app'
+  var APP_STORE = '';   // 'https://apps.apple.com/app/id6841678784'
+
+  var android = /Android/i.test(navigator.userAgent);
+  var iphone = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var magasin = android ? GOOGLE_PLAY : iphone ? APP_STORE : '';
+  // Il part tout seul dans son magasin, une seule fois : qui revient ici trouve les boutons. Pas avant que la page soit là :
+  // partir arrête son chargement, et qui revient du magasin la trouverait blanche. Les images, elles, ont 2 secondes.
+  function partir() {
+    if (history.state && history.state.envoye) return;
+    history.replaceState({ envoye: true }, '');
+    location.href = magasin;
+  }
+  if (magasin) {
+    addEventListener('load', partir);
+    addEventListener('DOMContentLoaded', function () { setTimeout(partir, 2000); });
+  }
+</script>
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/img/favicon-48.png">
+<link rel="stylesheet" href="../assets/site.css?v=12">
+<style>
+  [hidden] { display: none !important; }
+  .magasins { display: grid; justify-items: center; gap: 16px; margin-top: 26px; }
+  .magasins img { width: auto; height: 60px; }
+  .paiement-carte .bouton { margin-top: 26px; }
+  .paiement .marques { margin-top: 20px; color: var(--gris); font-size: 12px; line-height: 1.5; }
+</style>
+</head>
+<body class="page-paiement">
+<main class="paiement" id="contenu">
+  <img class="paiement-logo" src="../assets/img/logo.webp" alt="Télia" width="480" height="151">
+  <div class="paiement-carte" data-etat="inconnu">
+    <span class="paiement-icone" aria-hidden="true">
+      <svg class="icone" data-pour="inconnu" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7"/><path d="M9 11.5l3 3 3-3"/></svg>
+    </span>
+    <h1 id="titre">Télia arrive bientôt</h1>
+    <p id="texte">L'appli sera dans l'App Store et sur Google Play dès l'ouverture à Bamako.</p>
+    <div class="magasins" id="magasins" hidden>
+      <a id="app-store" hidden><img src="../assets/img/badge-app-store.svg" alt="Télécharger dans l'App Store" width="190" height="60" loading="lazy"></a>
+      <a id="google-play" hidden><img src="../assets/img/badge-google-play.svg" alt="Disponible sur Google Play" width="202" height="60" loading="lazy"></a>
+    </div>
+    <a class="bouton bouton-principal bouton-plein" id="prevenu" href="../#prevenu">Être prévenu</a>
+    <a class="bouton bouton-clair bouton-plein" id="ouvrir" hidden>J'ai Télia : ouvrir la carte</a>
+  </div>
+  <p class="marques" id="marques" hidden>Apple, le logo Apple et App Store sont des marques d'Apple Inc., déposées aux États-Unis et dans d'autres pays. Google Play et le logo Google Play sont des marques de Google LLC.</p>
+</main>
+<script>
+  (function () {
+    function element(id) { return document.getElementById(id); }
+    function montrer(id, adresse) {
+      var e = element(id), badge = e.querySelector('img');
+      if (badge) badge.loading = 'eager'; // chargé avant de partir dans le magasin
+      e.href = adresse;
+      e.hidden = false;
+    }
+
+    // Le code du restaurant, et rien d'autre du lien : la page n'affiche jamais ses mots.
+    var code = /[?-]([0-9a-f]{8})(?:[=&]|$)/i.exec(location.search);
+
+    // Sur un téléphone, son magasin ; sur un ordinateur, les deux.
+    var ouverts = [];
+    if (APP_STORE && !android) ouverts.push(['app-store', APP_STORE]);
+    if (GOOGLE_PLAY && !iphone) ouverts.push(['google-play', GOOGLE_PLAY]);
+    if (ouverts.length) {
+      element('titre').textContent = 'Téléchargez Télia';
+      element('texte').textContent = android && code
+        ? "C'est gratuit. Puis revenez ici pour ouvrir la carte du restaurant."
+        : android || iphone
+          ? "C'est gratuit. Ensuite, choisissez votre restaurant dans l'appli."
+          : "C'est gratuit, sur votre téléphone.";
+      ouverts.forEach(function (m) { montrer(m[0], m[1]); });
+      element('magasins').hidden = false;
+      element('marques').hidden = false;
+      element('prevenu').hidden = true;
+    }
+
+    // Télia est là, mais le téléphone a ouvert le navigateur (vieux téléphone, lien ouvert dans une autre appli, ou Télia
+    // vient d'être installée) : ce bouton l'ouvre sur la carte. Sans Télia, il mène à Google Play.
+    if (android && code) {
+      montrer('ouvrir', 'intent://telia-mali.com/r/?' + code[1].toLowerCase()
+        + '#Intent;scheme=https;package=com.teliamali.app;S.browser_fallback_url='
+        + encodeURIComponent(GOOGLE_PLAY || 'https://telia-mali.com/r/') + ';end');
+    }
+  })();
+</script>
+</body>
+</html>

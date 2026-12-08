@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.teliamali.app",
+      "sha256_cert_fingerprints": [
+        "3E:D5:DE:BA:53:7A:F3:C8:4E:57:73:10:98:3B:45:04:65:E4:74:85:91:26:0E:5D:C4:46:1E:E3:32:19:47:94"
+      ]
+    }
+  }
+]
