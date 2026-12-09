@@ -14,7 +14,9 @@
 <body class="page-paiement">
 <!-- Page de retour après un paiement chez Wave ou Orange Money (adresse https demandée par les prestataires).
      Elle reçoit ?etat=ok, ?etat=erreur ou ?etat=annule. Elle ne fait rien d'autre que dire de revenir dans l'appli :
-     c'est le serveur qui confirme le paiement, jamais cette page. -->
+     c'est le serveur qui confirme le paiement, jamais cette page.
+     Commande prise par téléphone : le client a payé avec le lien envoyé par l'équipe, il n'a pas l'appli. La page reçoit
+     alors &par=telephone (et &pour=livreur quand c'est un pourboire) et ne lui parle pas de l'appli. -->
 <main class="paiement" id="contenu">
   <img class="paiement-logo" src="../assets/img/logo.webp" alt="Télia" width="480" height="151">
   <div class="paiement-carte" id="carte" data-etat="inconnu" role="status">
@@ -29,20 +31,32 @@
 </main>
 <script>
   (function () {
-    var trouve = /[?&]etat=([^&#]*)/i.exec(location.search);
-    var etat = '';
-    try { etat = trouve ? decodeURIComponent(trouve[1]).toLowerCase() : ''; } catch (e) { etat = ''; }
+    function lire(nom) {
+      var trouve = new RegExp('[?&]' + nom + '=([^&#]*)', 'i').exec(location.search);
+      try { return trouve ? decodeURIComponent(trouve[1]).toLowerCase() : ''; } catch (e) { return ''; }
+    }
+    var etat = lire('etat');
+    var parTelephone = lire('par') === 'telephone';
+    var pourboire = parTelephone && lire('pour') === 'livreur';
     var carte = document.getElementById('carte');
     var titre = document.getElementById('titre');
     var texte = document.getElementById('texte');
     if (etat === 'ok') {
       carte.setAttribute('data-etat', 'ok');
       titre.textContent = 'Paiement terminé';
-      texte.textContent = 'Revenez dans l\'appli Télia : votre commande s\'y affiche.';
+      texte.textContent = pourboire
+        ? 'Merci. Votre livreur reçoit votre pourboire.'
+        : parTelephone
+        ? 'Merci. Télia vous envoie le code à donner au livreur.'
+        : 'Revenez dans l\'appli Télia : votre commande s\'y affiche.';
     } else if (etat === 'erreur' || etat === 'annule') {
       carte.setAttribute('data-etat', 'echec');
       titre.textContent = 'Le paiement n\'a pas abouti';
-      texte.textContent = 'Revenez dans l\'appli Télia pour réessayer. Aucune commande n\'est partie.';
+      texte.textContent = pourboire
+        ? 'Ouvrez de nouveau le lien reçu pour réessayer, ou rappelez Télia.'
+        : parTelephone
+        ? 'Ouvrez de nouveau le lien reçu pour réessayer, ou rappelez Télia. Aucune commande n\'est partie.'
+        : 'Revenez dans l\'appli Télia pour réessayer. Aucune commande n\'est partie.';
     }
     document.title = titre.textContent + ' · Télia';
   })();

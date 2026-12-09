@@ -80,7 +80,7 @@
       <nav class="fil" aria-label="Vous êtes ici"><a href="../">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Politique de confidentialité</span></nav>
       <p class="surtitre">Vos données</p>
       <h1>Politique de confidentialité</h1>
-      <p class="date-maj"><svg class="icone" aria-hidden="true"><use href="#i-calendrier"/></svg>Dernière mise à jour&nbsp;: 7 décembre 2026</p>
+      <p class="date-maj"><svg class="icone" aria-hidden="true"><use href="#i-calendrier"/></svg>Dernière mise à jour&nbsp;: 9 décembre 2026</p>
       <p class="chapo">
         Télia est une application de livraison de repas au Mali. Elle met en relation des
         <strong>clients</strong>, des <strong>restaurants</strong> et des <strong>livreurs</strong>.
@@ -163,7 +163,8 @@
             («&nbsp;Garder cette localisation&nbsp;?&nbsp;»). Elle ne change que si vous appuyez sur «&nbsp;Oui, la
             garder&nbsp;». Sans réponse, cet endroit est <strong>effacé</strong> au bout de 48&nbsp;heures.</li>
           <li><strong>Vos commandes</strong>&nbsp;: ce qui a été commandé, les montants, l'adresse, le code promo utilisé,
-            l'aide «&nbsp;Comment vous trouver&nbsp;?&nbsp;» que vous avez écrite, le suivi de la livraison et le code de livraison.</li>
+            l'aide «&nbsp;Comment vous trouver&nbsp;?&nbsp;» que vous avez écrite, le suivi de la livraison et le code de livraison.
+            Si Télia vous rembourse après la livraison&nbsp;: la somme et la raison.</li>
           <li><strong>Votre panier</strong>&nbsp;: le restaurant, le nombre d'articles, le montant et les dates (pas le détail
             des plats), pour comprendre où des commandes se perdent. Gardé 90 jours.</li>
           <li><strong>Vos avis, favoris et notifications.</strong></li>
@@ -202,11 +203,14 @@
             elle est effacée dès que la commande est livrée ou annulée. Une seule exception&nbsp;: si vous livrez avec le code
             du client à plus de 80&nbsp;mètres de la localisation de son adresse, votre position à ce moment-là est proposée
             au client pour corriger cette localisation, et gardée <strong>48&nbsp;heures au plus</strong>.</li>
+          <li><strong>La distance à la livraison</strong>&nbsp;: quand vous livrez, nous gardons la distance entre vous et
+            l'adresse du client (par exemple 40&nbsp;mètres) et l'heure de cette mesure, pas votre position. C'est une
+            preuve de livraison, si un client dit qu'il n'a rien reçu.</li>
           <li>Ce que vous signalez sur une <strong>adresse difficile à trouver</strong>, et vos conseils pour trouver un
             client&nbsp;: l'équipe Télia les lit, et peut les ajouter à l'adresse de ce client pour les prochains
             livreurs.</li>
           <li>La charte et le <strong>contrat de livreur partenaire</strong> que vous avez acceptés (leur version et la date),
-            votre état «&nbsp;en ligne&nbsp;» et vos gains.</li>
+            votre état «&nbsp;en ligne&nbsp;», vos gains et, si une course n'est pas payée, la raison.</li>
           <li>Le résultat du <strong>petit quiz</strong> sur les règles, fait avant l'envoi du dossier&nbsp;: vos réponses du
             premier passage, le nombre de bonnes réponses du premier coup, les questions ratées et la date. Il sert à
             revoir avec vous, de vive voix, les règles mal comprises.</li>
@@ -251,6 +255,8 @@
             est montrée. Les restaurants, les commerciaux et les autres clients ne la voient pas.</li>
           <li>La <strong>photo de livraison</strong>, quand il y en a une, est rangée dans un espace privé&nbsp;: seuls le
             client, le livreur et le restaurant de la commande, et l'équipe Télia, peuvent la voir.</li>
+          <li>La <strong>distance notée à la livraison</strong> est lue par l'équipe Télia seulement. Le livreur retrouve
+            les siennes dans la copie de ses données.</li>
           <li>Les autres clients voient vos avis avec votre <strong>prénom</strong> seulement.</li>
           <li>Le restaurant et le livreur ne voient jamais les frais de service de Télia ni votre moyen de paiement.</li>
           <li>L'<strong>équipe Télia</strong> peut consulter un compte pour aider ou arbitrer un problème. Les décisions
@@ -277,6 +283,8 @@
             fait.</li>
           <li><strong>WhatsApp</strong>, si vous nous écrivez ou si nous vous écrivons par ce moyen.</li>
           <li><strong>Cloudflare et Gmail (Google)</strong>, si vous nous écrivez à contact@telia-mali.com&nbsp;: votre message passe par Cloudflare, qui le transmet à notre boîte Gmail, où nous le gardons.</li>
+          <li><strong>OneDrive (Microsoft)</strong>&nbsp;: il garde un double de nos copies de secours. Elles sont chiffrées&nbsp;: sans
+            notre clé, personne ne peut les lire, Microsoft non plus.</li>
         </ul>
         <p class="note">
           Chacun reçoit uniquement ce dont il a besoin pour son travail. Nous n'utilisons aucun outil de publicité ni de
@@ -285,7 +293,7 @@
         <p class="note">
           Ces services sont hors du Mali&nbsp;: vos données sont hébergées en France (Supabase)&nbsp;; les notifications passent
           par Google, les e-mails par Cloudflare et Google, et le site par GitHub&nbsp;: leurs serveurs sont notamment aux États-Unis&nbsp;; les cartes d'OpenStreetMap
-          viennent d'Europe. La loi malienne sur les données personnelles encadre ces envois à l'étranger.
+          viennent d'Europe&nbsp;; un double de nos copies de secours, chiffrées, est chez Microsoft. La loi malienne sur les données personnelles encadre ces envois à l'étranger.
         </p>
       </section>
 
@@ -299,10 +307,12 @@
             <tr><td data-libelle="Information">Photo du livreur pour les clients</td><td data-libelle="Durée">Tant que le livreur la garde. Il peut la retirer quand il veut&nbsp;: les clients ne la voient plus tout de suite. Une photo retirée ou remplacée est <strong>effacée</strong> la nuit suivante. Une photo refusée par l'équipe, ou retirée par elle plus tard, est <strong>effacée</strong> 30&nbsp;jours après. Une photo dont l'envoi n'a pas été terminé est <strong>effacée</strong> au bout d'un jour. Tout est <strong>effacé</strong> quand le livreur supprime son compte ou n'est plus livreur.</td></tr>
             <tr><td data-libelle="Information">Résultat du petit quiz du livreur</td><td data-libelle="Durée">Tant que le compte existe. <strong>Effacé</strong> quand le livreur supprime son compte.</td></tr>
             <tr><td data-libelle="Information">Position du livreur</td><td data-libelle="Durée">La dernière position pendant la course, et celle notée à la récupération au restaurant&nbsp;: <strong>effacées</strong> dès que la commande est livrée ou annulée. L'endroit de la livraison proposé au client («&nbsp;Garder cette localisation&nbsp;?&nbsp;»)&nbsp;: <strong>effacé</strong> dès sa réponse, et au plus tard 48&nbsp;heures après la livraison.</td></tr>
+            <tr><td data-libelle="Information">Distance entre le livreur et l'adresse, notée à la livraison</td><td data-libelle="Durée">Gardée avec la commande, <strong>sans votre nom</strong> après la suppression du compte.</td></tr>
             <tr><td data-libelle="Information">Suivi des paniers</td><td data-libelle="Durée">90 jours.</td></tr>
             <tr><td data-libelle="Information">Commandes, montants, avis, messages d'une commande, utilisation des codes promo, références de paiement</td><td data-libelle="Durée">Conservés <strong>sans votre nom</strong> après la suppression du compte&nbsp;: ils concernent aussi le restaurant et le livreur, qui doivent pouvoir justifier leur activité, et servent à la comptabilité. Dans ces commandes, l'adresse est remplacée par le quartier, et la position, l'aide «&nbsp;Comment vous trouver&nbsp;?&nbsp;» et la photo de livraison sont <strong>effacées</strong>.</td></tr>
             <tr><td data-libelle="Information">Signalements sur une livraison</td><td data-libelle="Durée">Conservés sans nom, pour la sécurité de tous.</td></tr>
             <tr><td data-libelle="Information">Liste de refus</td><td data-libelle="Durée">Le numéro de pièce d'identité d'une personne exclue pour fraude grave peut être gardé, pour l'empêcher de se réinscrire.</td></tr>
+            <tr><td data-libelle="Information">Copies de secours chiffrées, et ancienne version d'une fiche modifiée (pour réparer une panne ou une erreur)</td><td data-libelle="Durée"><strong>30&nbsp;jours</strong>. Un compte supprimé disparaît donc des copies de secours au bout de 30&nbsp;jours.</td></tr>
             <tr><td data-libelle="Information">Journal des décisions de l'équipe</td><td data-libelle="Durée">Conservé&nbsp;: il ne se corrige pas, pour garantir que personne n'abuse de ses droits.</td></tr>
             <tr><td data-libelle="Information">Demandes envoyées depuis ce site («&nbsp;Être prévenu&nbsp;», «&nbsp;Inscrire mon restaurant&nbsp;»)</td><td data-libelle="Durée">Un an au plus si elles n'ont pas de suite. <strong>Effacées</strong> plus tôt si vous le demandez.</td></tr>
             <tr><td data-libelle="Information">Messages reçus à contact@telia-mali.com</td><td data-libelle="Durée">Le temps de répondre à votre demande, puis un an au plus. <strong>Effacés</strong> plus tôt si vous le demandez.</td></tr>
@@ -336,7 +346,8 @@
       <section class="bloc" id="securite" aria-labelledby="t-securite">
         <div class="bloc-titre"><span class="pastille-icone"><svg class="icone" aria-hidden="true"><use href="#i-cadenas"/></svg></span><h2 id="t-securite">Sécurité</h2></div>
         <p>
-          Vos données sont transmises de façon chiffrée. Chaque personne ne peut voir que ce qui la concerne&nbsp;: un client ne
+          Vos données sont transmises de façon chiffrée. Plusieurs fois par jour, la base en fait une copie de secours, chiffrée elle aussi,
+          pour ne rien perdre en cas de panne. Chaque personne ne peut voir que ce qui la concerne&nbsp;: un client ne
           voit que ses commandes, un restaurant que celles de son établissement, et les documents d'un livreur ne sont
           lisibles que par l'équipe (et, pendant l'inscription, par les commerciaux de Télia). Les documents des livreurs,
           leurs photos de contrôle, leur photo pour les clients et les photos de livraison sont rangés dans des espaces privés. Sur Android,
