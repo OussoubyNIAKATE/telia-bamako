@@ -10,13 +10,20 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/favicon-48.png">
 <link rel="stylesheet" href="../assets/site.css?v=12">
+<style>
+  [hidden] { display: none !important; }
+  .paiement-carte .bouton { margin-top: 26px; }
+</style>
 </head>
 <body class="page-paiement">
 <!-- Page de retour après un paiement chez Wave ou Orange Money (adresse https demandée par les prestataires).
      Elle reçoit ?etat=ok, ?etat=erreur ou ?etat=annule. Elle ne fait rien d'autre que dire de revenir dans l'appli :
      c'est le serveur qui confirme le paiement, jamais cette page.
      Commande prise par téléphone : le client a payé avec le lien envoyé par l'équipe, il n'a pas l'appli. La page reçoit
-     alors &par=telephone (et &pour=livreur quand c'est un pourboire) et ne lui parle pas de l'appli. -->
+     alors &par=telephone (et &pour=livreur quand c'est un pourboire) et ne lui parle pas de l'appli.
+     « Revenir dans Télia » (le patron, 2026-12-13) : sur Android, pour qui commande dans l'appli. Il ne dit rien à l'appli,
+     il la remet devant, là où le client l'a laissée. Si elle ne s'ouvre pas, la page revient sans le bouton (&bouton=non).
+     iPhone : seulement quand sa version saura ouvrir les liens de telia-mali.com (janvier 2027). -->
 <main class="paiement" id="contenu">
   <img class="paiement-logo" src="../assets/img/logo.webp" alt="Télia" width="480" height="151">
   <div class="paiement-carte" id="carte" data-etat="inconnu" role="status">
@@ -27,6 +34,7 @@
     </span>
     <h1 id="titre">Revenez dans l'appli Télia</h1>
     <p id="texte">Elle affiche où en sont votre paiement et votre commande.</p>
+    <a class="bouton bouton-principal bouton-plein" id="revenir" hidden>Revenir dans Télia</a>
   </div>
 </main>
 <script>
@@ -59,6 +67,14 @@
         : 'Revenez dans l\'appli Télia pour réessayer. Aucune commande n\'est partie.';
     }
     document.title = titre.textContent + ' · Télia';
+
+    if (/Android/i.test(navigator.userAgent) && !parTelephone && lire('bouton') !== 'non') {
+      var connu = etat === 'ok' || etat === 'erreur' || etat === 'annule';
+      var revenir = document.getElementById('revenir');
+      revenir.href = 'intent://telia-mali.com/r/#Intent;scheme=https;package=com.teliamali.app;S.browser_fallback_url='
+        + encodeURIComponent('https://telia-mali.com/paiement/?' + (connu ? 'etat=' + etat + '&' : '') + 'bouton=non') + ';end';
+      revenir.hidden = false;
+    }
   })();
 </script>
 </body>
