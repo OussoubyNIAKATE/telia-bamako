@@ -215,7 +215,7 @@
             <p>Photos, prix et temps de livraison&nbsp;: tout est affiché avant de commander.</p>
             <div class="etape-visuel">
               <div class="telephone"><div class="telephone-cadre"><div class="telephone-ecran">
-                <img src="assets/img/ecran-accueil-480.webp" srcset="assets/img/ecran-accueil-480.webp 480w, assets/img/ecran-accueil-720.webp 720w" sizes="216px" width="480" height="1067" alt="Écran d'accueil : la liste des restaurants" loading="lazy">
+                <img src="assets/img/ecran-accueil-480.webp" srcset="assets/img/ecran-accueil-480.webp 480w, assets/img/ecran-accueil-720.webp 720w" sizes="216px" width="480" height="1067" alt="Écran d'accueil : vos dernières commandes, des idées de plats et les restaurants près de chez vous" loading="lazy">
               </div></div></div>
             </div>
           </li>
@@ -223,9 +223,10 @@
             <span class="etape-num">02</span>
             <h3>Dites comment vous l'aimez</h3>
             <p>Bien pimenté, sans oignon, sauce à part&nbsp;: le restaurant voit votre demande tout de suite.</p>
-            <div class="etape-visuel">
+            <!-- Image plus haute ici : les demandes (« Bien cuit », « Sans piment ») sont en bas de l'écran. -->
+            <div class="etape-visuel" style="height:430px;-webkit-mask-image:linear-gradient(#000 88%,transparent);mask-image:linear-gradient(#000 88%,transparent)">
               <div class="telephone"><div class="telephone-cadre"><div class="telephone-ecran">
-                <img src="assets/img/ecran-choix-480.webp" srcset="assets/img/ecran-choix-480.webp 480w, assets/img/ecran-choix-720.webp 720w" sizes="216px" width="480" height="1067" alt="Écran du plat : cuisson, suppléments et ingrédients à retirer" loading="lazy">
+                <img src="assets/img/ecran-choix-480.webp" srcset="assets/img/ecran-choix-480.webp 480w, assets/img/ecran-choix-720.webp 720w" sizes="216px" width="480" height="1067" alt="Écran du plat : une assiette de grillades, avec les demandes « Bien cuit » et « Sans piment »" loading="lazy">
               </div></div></div>
             </div>
           </li>
@@ -331,6 +332,7 @@
             <span class="pastille-icone"><svg class="icone" aria-hidden="true"><use href="#i-mobile"/></svg></span>
             <h3>Paiement 100&nbsp;% mobile</h3>
             <p>Vous payez depuis votre téléphone&nbsp;: Orange Money, Wave, Moov Money ou carte bancaire. Le total s'affiche avant de payer.</p>
+            <p class="hors-ligne"><svg class="icone" aria-hidden="true"><use href="#i-bouclier"/></svg>Pas livré&nbsp;? Télia vous rembourse.</p>
           </div>
           <div class="b-visuel" aria-hidden="true">
             <div class="maquette-payer">Payer · 4&nbsp;900&nbsp;FCFA</div>
@@ -430,6 +432,10 @@
         <details class="question">
           <summary>Comment payer ma commande&nbsp;?<span class="plus" aria-hidden="true"></span></summary>
           <div class="reponse"><p>Dans l'appli, avec votre téléphone&nbsp;: Orange Money, Wave, Moov Money ou carte bancaire. Le total s'affiche avant de payer.</p></div>
+        </details>
+        <details class="question">
+          <summary>Et si ma commande n'arrive pas&nbsp;?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="reponse"><p>Dites-le-nous dans l'appli. Si votre commande n'est pas livrée, Télia vous rembourse.</p></div>
         </details>
         <details class="question">
           <summary>Combien coûte la livraison&nbsp;?<span class="plus" aria-hidden="true"></span></summary>
