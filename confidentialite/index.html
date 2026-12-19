@@ -80,7 +80,7 @@
       <nav class="fil" aria-label="Vous êtes ici"><a href="../">Accueil</a><span aria-hidden="true">›</span><span aria-current="page">Politique de confidentialité</span></nav>
       <p class="surtitre">Vos données</p>
       <h1>Politique de confidentialité</h1>
-      <p class="date-maj"><svg class="icone" aria-hidden="true"><use href="#i-calendrier"/></svg>Dernière mise à jour&nbsp;: 13 décembre 2026</p>
+      <p class="date-maj"><svg class="icone" aria-hidden="true"><use href="#i-calendrier"/></svg>Dernière mise à jour&nbsp;: 19 décembre 2026</p>
       <p class="chapo">
         Télia est une application de livraison de repas au Mali. Elle met en relation des
         <strong>clients</strong>, des <strong>restaurants</strong> et des <strong>livreurs</strong>.
@@ -90,7 +90,7 @@
       <h2 class="etiquette-bref">En bref</h2>
       <div class="en-bref">
         <div class="en-bref-carte"><span class="pastille-icone"><svg class="icone" aria-hidden="true"><use href="#i-bouclier"/></svg></span><p>Nous ne vendons pas vos données. Nous n'affichons aucune publicité.</p></div>
-        <div class="en-bref-carte"><span class="pastille-icone jaune"><svg class="icone" aria-hidden="true"><use href="#i-epingle"/></svg></span><p>Votre position n'est utilisée que pour livrer&nbsp;: celle du livreur pendant une course, la vôtre seulement quand vous la demandez.</p></div>
+        <div class="en-bref-carte"><span class="pastille-icone jaune"><svg class="icone" aria-hidden="true"><use href="#i-epingle"/></svg></span><p>Votre position n'est utilisée que pour livrer&nbsp;: celle du livreur quand il est en ligne ou pendant une course (la dernière est gardée 24&nbsp;heures au plus), la vôtre seulement quand vous la demandez.</p></div>
         <div class="en-bref-carte"><span class="pastille-icone rouge"><svg class="icone" aria-hidden="true"><use href="#i-corbeille"/></svg></span><p>Vous pouvez supprimer votre compte vous-même, depuis l'application ou depuis la page <a href="../suppression-compte/">Supprimer mon compte</a>.</p></div>
       </div>
     </div>
@@ -193,19 +193,33 @@
             sans. L'équipe Télia vérifie que c'est bien vous avant que les clients la voient. Elle peut aussi la retirer plus
             tard si elle ne convient plus&nbsp;: vous recevez alors la raison. Avant l'envoi, l'application
             retire de la photo la position et les autres informations cachées.</li>
-          <li><strong>Votre position</strong>&nbsp;: l'application la demande quand vous passez en ligne. Pendant une course,
-            votre position est envoyée régulièrement (environ toutes les 8 secondes, et une notification reste affichée
-            pendant ce temps) pour que le client voie où vous êtes, et pour noter l'<strong>heure où vous arrivez au
-            restaurant</strong> (cette heure reste avec la commande). Nous gardons seulement
+          <li><strong>Votre position quand vous êtes en ligne</strong>&nbsp;: si vous avez appuyé sur
+            «&nbsp;J'accepte&nbsp;» dans l'application, votre position est envoyée quand vous êtes en ligne, même sans course et
+            même si l'application est fermée ou non utilisée&nbsp;: quand vous avez bougé d'environ 100&nbsp;mètres, ou toutes les
+            3&nbsp;minutes environ. Elle sert à vous proposer les courses proches, et à ce que l'équipe Télia sache quel livreur
+            appeler pour une commande. Nous gardons seulement <strong>la dernière position</strong>,
+            <strong>24&nbsp;heures au plus</strong>, jamais votre trajet, et la date de votre accord. Dans l'application Android,
+            une notification reste affichée, sauf si vous avez coupé les notifications (sur iPhone, un signe de localisation en
+            haut de l'écran). Pour arrêter, passez hors ligne&nbsp;: sans course, plus rien n'est envoyé. Votre dernière position
+            reste encore 24&nbsp;heures au plus&nbsp;: l'équipe Télia peut la voir, et Télia s'en sert pour vous prévenir si une
+            course proche cherche un livreur.</li>
+          <li><strong>Votre position pendant une course</strong>&nbsp;: elle est envoyée régulièrement (jusqu'à une fois toutes
+            les 8&nbsp;secondes environ), même si l'application est fermée ou non utilisée, avec la même notification
+            pendant ce temps (sur iPhone, le même signe en haut de l'écran), pour que le client voie où vous êtes, et
+            pour noter l'<strong>heure où vous arrivez au restaurant</strong> (cette heure reste avec la commande). Nous gardons seulement
             <strong>la dernière position</strong> de la course, jamais l'historique de votre trajet, et elle est effacée
-            dès que la commande est livrée ou annulée. Sans course, votre position n'est pas suivie. Quand vous récupérez
+            de la commande dès que celle-ci est livrée ou annulée. Si vous avez accepté le partage de votre position, votre
+            dernière position reste encore 24&nbsp;heures au plus (voir plus haut). Quand vous récupérez
             une commande, votre position à ce moment-là est aussi notée, pour vérifier que vous êtes bien au restaurant&nbsp;;
-            elle est effacée dès que la commande est livrée ou annulée. Une seule exception&nbsp;: si vous livrez avec le code
+            elle est effacée dès que la commande est livrée ou annulée. Autre cas&nbsp;: si vous livrez avec le code
             du client à plus de 80&nbsp;mètres de la localisation de son adresse, votre position à ce moment-là est proposée
             au client pour corriger cette localisation, et gardée <strong>48&nbsp;heures au plus</strong>.</li>
           <li><strong>La distance à la livraison</strong>&nbsp;: quand vous livrez, nous gardons la distance entre vous et
             l'adresse du client (par exemple 40&nbsp;mètres) et l'heure de cette mesure, pas votre position. C'est une
             preuve de livraison, si un client dit qu'il n'a rien reçu.</li>
+          <li><strong>Vos jours de travail</strong>&nbsp;: le matin, l'application peut vous demander «&nbsp;Vous travaillez
+            aujourd'hui&nbsp;?&nbsp;». Votre réponse dit à l'équipe Télia qui elle peut appeler. Elle est gardée
+            <strong>30&nbsp;jours au plus</strong>.</li>
           <li>Ce que vous signalez sur une <strong>adresse difficile à trouver</strong>, et vos conseils pour trouver un
             client&nbsp;: l'équipe Télia les lit, et peut les ajouter à l'adresse de ce client pour les prochains
             livreurs.</li>
@@ -224,6 +238,8 @@
         <ul>
           <li>Créer votre compte et vous permettre de vous connecter.</li>
           <li>Préparer, livrer et suivre les commandes, calculer les frais de livraison selon la distance.</li>
+          <li>Proposer une course d'abord aux livreurs les plus proches du restaurant, et appeler un livreur quand une commande
+            en attend un.</li>
           <li>Vous joindre, ou permettre au restaurant et au livreur de vous joindre, pendant une commande.</li>
           <li>Encaisser les paiements et calculer ce qui revient aux restaurants et aux livreurs.</li>
           <li>Vérifier l'identité des livreurs, et protéger les clients, les restaurants et les livreurs contre la fraude et les abus.</li>
@@ -250,6 +266,10 @@
             livraison. Chaque demande de numéro est notée.</li>
           <li>Le <strong>client</strong> voit la position du livreur pendant la livraison de sa commande, et, à la livraison,
             l'endroit où le livreur lui a remis la commande s'il est loin de la localisation de son adresse.</li>
+          <li>L'<strong>équipe Télia</strong> voit sur une carte la dernière position connue d'un livreur qui a accepté ce
+            partage, et celle de tout livreur pendant une course, avec son heure, et sa réponse du jour à «&nbsp;Vous travaillez
+            aujourd'hui&nbsp;?&nbsp;». Les clients, les
+            restaurants et les autres livreurs ne voient pas la position d'un livreur sans course.</li>
           <li>Les <strong>livreurs</strong> qui vous livrent ensuite voient l'indication de votre adresse.</li>
           <li>Si le livreur a mis sa <strong>photo pour les clients</strong>, le client la voit pendant sa commande, dès
             qu'un livreur est trouvé et jusqu'à la livraison (ou l'annulation). Seule une photo acceptée par l'équipe Télia
@@ -308,7 +328,9 @@
             <tr><td data-libelle="Information">Dossier du livreur (pièce d'identité, photos, selfie, véhicule) et photos de contrôle</td><td data-libelle="Durée">Tant que le compte existe. Les photos d'un dossier refusé sont <strong>effacées</strong> 30&nbsp;jours après le refus&nbsp;; celles d'un ancien dossier, remplacé par un nouvel envoi, sont <strong>effacées</strong> aussi (le dernier dossier accepté reste). Une photo de contrôle vérifiée est <strong>effacée</strong> après 30&nbsp;jours, sauf si elle a montré une autre personne&nbsp;: elle est alors gardée, comme preuve, tant que le compte existe. Tout est <strong>effacé</strong> quand le livreur supprime son compte, y compris les fichiers.</td></tr>
             <tr><td data-libelle="Information">Photo du livreur pour les clients</td><td data-libelle="Durée">Tant que le livreur la garde. Il peut la retirer quand il veut&nbsp;: les clients ne la voient plus tout de suite. Une photo retirée ou remplacée est <strong>effacée</strong> la nuit suivante. Une photo refusée par l'équipe, ou retirée par elle plus tard, est <strong>effacée</strong> 30&nbsp;jours après. Une photo dont l'envoi n'a pas été terminé est <strong>effacée</strong> au bout d'un jour. Tout est <strong>effacé</strong> quand le livreur supprime son compte ou n'est plus livreur.</td></tr>
             <tr><td data-libelle="Information">Résultat du petit quiz et des mini-quiz du livreur</td><td data-libelle="Durée">Tant que le compte existe. <strong>Effacé</strong> quand le livreur supprime son compte.</td></tr>
-            <tr><td data-libelle="Information">Position du livreur</td><td data-libelle="Durée">La dernière position pendant la course, et celle notée à la récupération au restaurant&nbsp;: <strong>effacées</strong> dès que la commande est livrée ou annulée. L'endroit de la livraison proposé au client («&nbsp;Garder cette localisation&nbsp;?&nbsp;»)&nbsp;: <strong>effacé</strong> dès sa réponse, et au plus tard 48&nbsp;heures après la livraison.</td></tr>
+            <tr><td data-libelle="Information">Dernière position d'un livreur qui a accepté le partage</td><td data-libelle="Durée">Remplacée à chaque nouvelle position, et <strong>effacée</strong> environ 24&nbsp;heures après la dernière. La date de son accord («&nbsp;J'accepte&nbsp;») est gardée tant que le compte existe. Tout est <strong>effacé</strong> quand le livreur supprime son compte.</td></tr>
+            <tr><td data-libelle="Information">Réponses du livreur à «&nbsp;Vous travaillez aujourd'hui&nbsp;?&nbsp;»</td><td data-libelle="Durée"><strong>Effacées</strong> après 30&nbsp;jours, et quand le livreur supprime son compte. Sans réponse de sa part, la date de la question est gardée 30&nbsp;jours, ou plus longtemps&nbsp;: jusqu'à ce qu'il se remette en ligne ou réponde à une autre question.</td></tr>
+            <tr><td data-libelle="Information">Position du livreur pendant une course</td><td data-libelle="Durée">La dernière position pendant la course, et celle notée à la récupération au restaurant&nbsp;: <strong>effacées</strong> de la commande dès qu'elle est livrée ou annulée. Si le livreur a accepté le partage de sa position, sa dernière position reste encore 24&nbsp;heures au plus (ligne «&nbsp;Dernière position d'un livreur qui a accepté le partage&nbsp;»). L'endroit de la livraison proposé au client («&nbsp;Garder cette localisation&nbsp;?&nbsp;»)&nbsp;: <strong>effacé</strong> dès sa réponse, et au plus tard 48&nbsp;heures après la livraison.</td></tr>
             <tr><td data-libelle="Information">Distance entre le livreur et l'adresse, notée à la livraison</td><td data-libelle="Durée">Gardée avec la commande, <strong>sans votre nom</strong> après la suppression du compte.</td></tr>
             <tr><td data-libelle="Information">Suivi des paniers</td><td data-libelle="Durée">90 jours.</td></tr>
             <tr><td data-libelle="Information">Commandes, montants, avis, messages d'une commande, utilisation des codes promo, références de paiement</td><td data-libelle="Durée">Conservés <strong>sans votre nom</strong> après la suppression du compte&nbsp;: ils concernent aussi le restaurant et le livreur, qui doivent pouvoir justifier leur activité, et servent à la comptabilité. Dans ces commandes, l'adresse est remplacée par le quartier, et la position, l'aide «&nbsp;Comment vous trouver&nbsp;?&nbsp;» et la photo de livraison sont <strong>effacées</strong>.</td></tr>
@@ -334,7 +356,10 @@
           <li><strong>Retirer votre photo pour les clients</strong> (livreur)&nbsp;: dans l'application, onglet Profil,
             «&nbsp;Ma photo pour les clients&nbsp;», puis «&nbsp;Retirer ma photo&nbsp;».</li>
           <li><strong>Refuser la position</strong>&nbsp;: dans les réglages de votre téléphone. Un livreur a besoin de la
-            position pour recevoir des courses.</li>
+            position pour se mettre en ligne et recevoir des courses. Quand l'application lui demande son accord, il peut appuyer
+            sur «&nbsp;Plus tard&nbsp;»&nbsp;: il reste alors hors ligne. S'il était déjà en ligne, il le reste, et sa position n'est
+            envoyée que pendant une course. Pour arrêter le partage, il passe hors ligne&nbsp;; le partage reprend quand il se
+            remet en ligne.</li>
           <li><strong>Couper les notifications</strong>&nbsp;: dans les réglages de votre téléphone.</li>
           <li><strong>Une question ou une plainte</strong>&nbsp;: écrivez-nous (voir plus haut). Vous pouvez aussi vous adresser à
             l'Autorité de Protection des Données à caractère Personnel du Mali (APDP)&nbsp;: Quartier du Fleuve, avenue Moussa
