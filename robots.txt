@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /telechargement/
 
 Sitemap: https://telia-mali.com/sitemap.xml
