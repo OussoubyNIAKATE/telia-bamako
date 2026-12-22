@@ -32,27 +32,29 @@
   var android = /Android/i.test(navigator.userAgent);
   var iphone = /iPhone|iPad|iPod/i.test(navigator.userAgent);
   var magasin = android ? LIEN_PLAY_STORE : iphone ? LIEN_APP_STORE : '';
-  // Un téléphone part tout seul dans son magasin, une seule fois : qui revient ici trouve le bouton. Pas avant que la
-  // page soit là : partir arrête son chargement, et qui revient du magasin la trouverait blanche.
+  // Un téléphone part tout seul dans son magasin, une seule fois : qui rouvre la page trouve le bouton du magasin. Pas
+  // avant que la page soit chargée : partir arrête son chargement, et qui revient du magasin la trouverait blanche. Les
+  // captures des téléphones se chargent à la demande : elles ne retardent pas ce départ.
+  // À savoir : Chrome saute une page partie sans que la personne l'ait touchée, donc « Retour » depuis un magasin ouvert
+  // DANS le navigateur ne revient pas sur /app (essayé le 22/12/2026, aucun délai n'y change rien). Voulu : depuis un
+  // code QR, arriver dans le magasin compte plus. Sur un téléphone, le magasin s'ouvre d'ordinaire dans sa propre appli.
   function partir() {
     if (history.state && history.state.envoye) return;
     history.replaceState({ envoye: true }, '');
     location.href = magasin;
   }
-  if (magasin) {
-    addEventListener('load', partir);
-    addEventListener('DOMContentLoaded', function () { setTimeout(partir, 2000); });
-  }
+  if (magasin) addEventListener('load', function () { setTimeout(partir, 0); });
 </script>
 <link rel="icon" type="image/png" sizes="48x48" href="../assets/img/favicon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/img/icone-192.png">
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
-<link rel="preload" as="image" href="../assets/img/ecran-accueil-480.webp" imagesrcset="../assets/img/ecran-accueil-480.webp 480w, ../assets/img/ecran-accueil-720.webp 720w" imagesizes="(min-width: 1000px) 262px, (min-width: 600px) 234px, 188px">
 <link rel="stylesheet" href="../assets/site.css?v=12">
 <style>
   [hidden] { display: none !important; }
   /* Pas de bandeau de menu sur cette page : le haut commence tout de suite. */
   .page-app { --entete: 0px; }
+  /* Sans cela, sous 296 px de large, la colonne prenait la largeur des téléphones (280 px) et le texte sortait de l'écran. */
+  .page-app .heros-grille > * { min-width: 0; }
   .app-logo {
     display: block; width: 76px; height: 76px; border-radius: 50%;
     box-shadow: 0 14px 30px -12px rgba(8, 40, 24, .55);
@@ -118,17 +120,17 @@
         <div class="eventail">
           <figure class="telephone tel-gauche" aria-hidden="true">
             <div class="telephone-cadre"><div class="telephone-ecran">
-              <img src="../assets/img/ecran-restaurant-480.webp" srcset="../assets/img/ecran-restaurant-480.webp 480w, ../assets/img/ecran-restaurant-720.webp 720w" sizes="(min-width: 1000px) 210px, (min-width: 600px) 188px, 154px" width="480" height="1067" alt="">
+              <img src="../assets/img/ecran-restaurant-480.webp" srcset="../assets/img/ecran-restaurant-480.webp 480w, ../assets/img/ecran-restaurant-720.webp 720w" sizes="(min-width: 1000px) 210px, (min-width: 600px) 188px, 154px" width="480" height="1067" alt="" loading="lazy">
             </div></div>
           </figure>
           <figure class="telephone tel-droite" aria-hidden="true">
             <div class="telephone-cadre"><div class="telephone-ecran">
-              <img src="../assets/img/ecran-suivi-480.webp" srcset="../assets/img/ecran-suivi-480.webp 480w, ../assets/img/ecran-suivi-720.webp 720w" sizes="(min-width: 1000px) 210px, (min-width: 600px) 188px, 154px" width="480" height="1067" alt="">
+              <img src="../assets/img/ecran-suivi-480.webp" srcset="../assets/img/ecran-suivi-480.webp 480w, ../assets/img/ecran-suivi-720.webp 720w" sizes="(min-width: 1000px) 210px, (min-width: 600px) 188px, 154px" width="480" height="1067" alt="" loading="lazy">
             </div></div>
           </figure>
           <figure class="telephone tel-centre">
             <div class="telephone-cadre"><div class="telephone-ecran">
-              <img src="../assets/img/ecran-accueil-480.webp" srcset="../assets/img/ecran-accueil-480.webp 480w, ../assets/img/ecran-accueil-720.webp 720w" sizes="(min-width: 1000px) 262px, (min-width: 600px) 234px, 188px" width="480" height="1067" alt="L'application Télia sur un téléphone : les restaurants près de chez vous" fetchpriority="high">
+              <img src="../assets/img/ecran-accueil-480.webp" srcset="../assets/img/ecran-accueil-480.webp 480w, ../assets/img/ecran-accueil-720.webp 720w" sizes="(min-width: 1000px) 262px, (min-width: 600px) 234px, 188px" width="480" height="1067" alt="L'application Télia sur un téléphone : les restaurants près de chez vous" loading="lazy">
             </div></div>
           </figure>
         </div>
@@ -191,19 +193,28 @@
       e.href = adresse;
       e.hidden = false;
     }
-    // Sur un téléphone, son magasin ; sur un ordinateur, les deux.
+    // Sur un téléphone, son magasin ; sur un ordinateur, ceux qui sont ouverts. Les deux magasins peuvent ouvrir à des
+    // jours différents : chaque phrase ne parle que de ce qui est vrai, et « Être prévenu » reste pour qui attend.
     var ouverts = [];
     if (LIEN_APP_STORE && !android) ouverts.push(['app-store', LIEN_APP_STORE]);
     if (LIEN_PLAY_STORE && !iphone) ouverts.push(['google-play', LIEN_PLAY_STORE]);
-    if (ouverts.length) {
-      element('titre').textContent = "Téléchargez l'application Télia";
-      element('texte').textContent = android || iphone ? "C'est gratuit." : "C'est gratuit, sur votre téléphone.";
-      document.title = "Téléchargez l'application Télia";
-      ouverts.forEach(function (m) { montrer(m[0], m[1]); });
-      element('magasins').hidden = false;
-      element('marques').hidden = false;
-      element('prevenu').hidden = true;
+    if (!ouverts.length) {
+      // Téléphone dont le magasin n'est pas encore ouvert, alors que l'autre l'est déjà.
+      if (LIEN_PLAY_STORE || LIEN_APP_STORE) {
+        element('texte').textContent = (android ? 'Bientôt sur Google Play.' : "Bientôt sur l'App Store.") + ' Laissez votre numéro pour être prévenu.';
+      }
+      return;
     }
+    var unSeul = !android && !iphone && !(LIEN_PLAY_STORE && LIEN_APP_STORE);
+    element('titre').textContent = "Téléchargez l'application Télia";
+    element('texte').textContent = android || iphone ? "C'est gratuit."
+      : unSeul ? (LIEN_PLAY_STORE ? "Déjà sur Google Play. Bientôt sur l'App Store." : "Déjà sur l'App Store. Bientôt sur Google Play.")
+      : "C'est gratuit, sur votre téléphone.";
+    document.title = "Téléchargez l'application Télia";
+    ouverts.forEach(function (m) { montrer(m[0], m[1]); });
+    element('magasins').hidden = false;
+    element('marques').hidden = false;
+    element('prevenu').hidden = !unSeul;
   })();
 </script>
 <script src="../assets/site.js?v=12" defer></script>
