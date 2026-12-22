@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>L'application Télia arrive bientôt</title>
+<meta name="description" content="Vos plats livrés à Bamako, avec l'application Télia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E4B2F">
+<meta name="color-scheme" content="light">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Télia">
+<meta property="og:title" content="Télia · Livraison de repas à Bamako">
+<meta property="og:description" content="Vos plats livrés à Bamako, avec l'application Télia.">
+<meta property="og:image" content="https://telia-mali.com/assets/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Télia, livraison de repas à Bamako">
+<meta name="twitter:card" content="summary_large_image">
+<!-- https://telia-mali.com/app : adresse des codes QR IMPRIMÉS (sacs, affiches, autocollants de vitrine, décembre 2026).
+     Ne jamais changer cette adresse ni retirer cette page.
+     Deux copies IDENTIQUES : app/index.html (pour /app/) et app.html (pour /app, sans « / » à la fin : réponse 200
+     directe, sans détour). Toujours modifier les deux ensemble : tool/site_web/verifier_site.js les compare.
+     Les liens « ../ » marchent depuis les deux adresses. Le haut reprend celui de l'accueil (taches, trame, téléphones). -->
+<script>
+  // LE JOUR DU LANCEMENT : mettre l'adresse d'un magasin dès que Télia y est ouverte à tout le monde
+  // (les mêmes que GOOGLE_PLAY et APP_STORE de la page /r/). Tant que c'est vide, la page dit « bientôt ».
+  var LIEN_PLAY_STORE = ''; // 'https://play.google.com/store/apps/details?id=com.teliamali.app'
+  var LIEN_APP_STORE = '';  // 'https://apps.apple.com/app/id6841678784'
+
+  var android = /Android/i.test(navigator.userAgent);
+  var iphone = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var magasin = android ? LIEN_PLAY_STORE : iphone ? LIEN_APP_STORE : '';
+  // Un téléphone part tout seul dans son magasin, une seule fois : qui revient ici trouve le bouton. Pas avant que la
+  // page soit là : partir arrête son chargement, et qui revient du magasin la trouverait blanche.
+  function partir() {
+    if (history.state && history.state.envoye) return;
+    history.replaceState({ envoye: true }, '');
+    location.href = magasin;
+  }
+  if (magasin) {
+    addEventListener('load', partir);
+    addEventListener('DOMContentLoaded', function () { setTimeout(partir, 2000); });
+  }
+</script>
+<link rel="icon" type="image/png" sizes="48x48" href="../assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/img/icone-192.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preload" as="image" href="../assets/img/ecran-accueil-480.webp" imagesrcset="../assets/img/ecran-accueil-480.webp 480w, ../assets/img/ecran-accueil-720.webp 720w" imagesizes="(min-width: 1000px) 262px, (min-width: 600px) 234px, 188px">
+<link rel="stylesheet" href="../assets/site.css?v=12">
+<style>
+  [hidden] { display: none !important; }
+  /* Pas de bandeau de menu sur cette page : le haut commence tout de suite. */
+  .page-app { --entete: 0px; }
+  .app-logo {
+    display: block; width: 76px; height: 76px; border-radius: 50%;
+    box-shadow: 0 14px 30px -12px rgba(8, 40, 24, .55);
+    animation: entree .9s var(--courbe) both, halo 2.8s 1.2s ease-out infinite;
+  }
+  @keyframes halo {
+    0% { box-shadow: 0 14px 30px -12px rgba(8, 40, 24, .55), 0 0 0 0 rgba(25, 163, 80, .45); }
+    70% { box-shadow: 0 14px 30px -12px rgba(8, 40, 24, .55), 0 0 0 16px rgba(25, 163, 80, 0); }
+    100% { box-shadow: 0 14px 30px -12px rgba(8, 40, 24, .55), 0 0 0 0 rgba(25, 163, 80, 0); }
+  }
+  .page-app .annonce { margin-top: 22px; }
+  .page-app .heros h1 { font-size: clamp(2.15rem, 1.25rem + 4.3vw, 4.1rem); }
+  .page-app .heros-chapo { max-width: 32ch; }
+  .app-actions .icone { width: 20px; height: 20px; }
+  .app-restaurant {
+    display: inline-flex; align-items: center; gap: 10px; margin-top: 22px;
+    padding: 10px 16px 10px 12px; border-radius: 999px;
+    background: rgba(255, 255, 255, .8); box-shadow: inset 0 0 0 1px var(--bord);
+    font-size: 16.5px; font-weight: 700; text-decoration: none;
+  }
+  .app-restaurant .icone { width: 20px; height: 20px; }
+  .app-restaurant:hover { background: #fff; box-shadow: inset 0 0 0 1.5px var(--vert-700); }
+  .magasins { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+  .magasins img { width: auto; height: 56px; }
+  .marques { margin-top: 18px; max-width: 46ch; color: var(--gris); font-size: 12.5px; line-height: 1.5; }
+  @media (prefers-reduced-motion: reduce) { .app-logo { animation: none; } }
+</style>
+</head>
+<body class="page-app">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-fleche" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-coche" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5z"/></symbol>
+  <symbol id="i-boutique" viewBox="0 0 24 24"><path d="M3 9l1.6-5h14.8L21 9"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 11.6V21h14v-9.4"/><path d="M10 21v-5h4v5"/></symbol>
+  <symbol id="i-scooter" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M8 17.5h5.5l3.2-7.8"/><path d="M14.6 5.5h2.6l2.3 9.5"/><path d="M3 14.2c.6-1.8 2-2.7 4.2-2.7H11l1.6 3"/></symbol>
+</svg>
+
+<main id="contenu">
+  <section class="heros">
+    <div class="heros-decor" aria-hidden="true">
+      <span class="tache tache-1"></span><span class="tache tache-2"></span><span class="tache tache-3"></span>
+      <div class="trame"></div>
+    </div>
+    <div class="conteneur heros-grille">
+      <div class="heros-texte">
+        <img class="app-logo" src="../assets/img/icone-t.webp" alt="Télia" width="160" height="160">
+        <p class="annonce entree" style="--i:1"><span class="point-pulse" aria-hidden="true"></span>Livraison de repas à Bamako</p>
+        <h1 class="entree" style="--i:2" id="titre">L'application Télia <span class="marqueur">arrive bientôt</span></h1>
+        <p class="heros-chapo entree" style="--i:3" id="texte">Bientôt sur Google Play et l'App Store. Laissez votre numéro pour être prévenu.</p>
+        <div class="magasins entree" style="--i:4" id="magasins" hidden>
+          <a id="app-store" hidden><img src="../assets/img/badge-app-store.svg" alt="Télécharger dans l'App Store" width="190" height="60" loading="lazy"></a>
+          <a id="google-play" hidden><img src="../assets/img/badge-google-play.svg" alt="Disponible sur Google Play" width="202" height="60" loading="lazy"></a>
+        </div>
+        <div class="heros-actions app-actions entree" style="--i:4">
+          <a class="bouton bouton-principal" id="prevenu" href="../#prevenu">Être prévenu <svg class="icone icone-fleche" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+          <a class="bouton bouton-whatsapp lien-whatsapp" href="https://wa.me/22373787980" data-texte="Bonjour Télia, j'ai une question."><svg class="icone" aria-hidden="true"><use href="#i-message"/></svg>Écrire sur WhatsApp</a>
+        </div>
+        <a class="app-restaurant entree" style="--i:5" href="../restaurant/"><svg class="icone" aria-hidden="true"><use href="#i-boutique"/></svg>Vous êtes un restaurant&nbsp;?</a>
+        <p class="marques" id="marques" hidden>Apple, le logo Apple et App Store sont des marques d'Apple Inc., déposées aux États-Unis et dans d'autres pays. Google Play et le logo Google Play sont des marques de Google LLC.</p>
+      </div>
+
+      <div class="heros-visuel entree" style="--i:3">
+        <div class="eventail">
+          <figure class="telephone tel-gauche" aria-hidden="true">
+            <div class="telephone-cadre"><div class="telephone-ecran">
+              <img src="../assets/img/ecran-restaurant-480.webp" srcset="../assets/img/ecran-restaurant-480.webp 480w, ../assets/img/ecran-restaurant-720.webp 720w" sizes="(min-width: 1000px) 210px, (min-width: 600px) 188px, 154px" width="480" height="1067" alt="">
+            </div></div>
+          </figure>
+          <figure class="telephone tel-droite" aria-hidden="true">
+            <div class="telephone-cadre"><div class="telephone-ecran">
+              <img src="../assets/img/ecran-suivi-480.webp" srcset="../assets/img/ecran-suivi-480.webp 480w, ../assets/img/ecran-suivi-720.webp 720w" sizes="(min-width: 1000px) 210px, (min-width: 600px) 188px, 154px" width="480" height="1067" alt="">
+            </div></div>
+          </figure>
+          <figure class="telephone tel-centre">
+            <div class="telephone-cadre"><div class="telephone-ecran">
+              <img src="../assets/img/ecran-accueil-480.webp" srcset="../assets/img/ecran-accueil-480.webp 480w, ../assets/img/ecran-accueil-720.webp 720w" sizes="(min-width: 1000px) 262px, (min-width: 600px) 234px, 188px" width="480" height="1067" alt="L'application Télia sur un téléphone : les restaurants près de chez vous" fetchpriority="high">
+            </div></div>
+          </figure>
+        </div>
+        <div class="bulle bulle-1" aria-hidden="true">
+          <span class="bulle-icone"><svg class="icone"><use href="#i-coche"/></svg></span>
+          <span><strong>Commande acceptée</strong><small>Le restaurant prépare</small></span>
+        </div>
+        <div class="bulle bulle-2" aria-hidden="true">
+          <span class="bulle-icone jaune"><svg class="icone"><use href="#i-scooter"/></svg></span>
+          <span><strong>Arrivée 19:46</strong><small>Votre livreur arrive</small></span>
+        </div>
+        <div class="bulle bulle-3" aria-hidden="true">
+          <span class="bulle-code">37</span>
+          <span><strong>Code de livraison</strong><small>À dire au livreur</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <div class="conteneur pied-grille">
+    <div class="pied-marque">
+      <img src="../assets/img/logo-blanc.webp" alt="Télia" width="480" height="151" loading="lazy">
+      <p>Vos plats, plus près de vous. <span class="drapeau-mali" aria-hidden="true"></span>Entreprise malienne, établie à Bamako.</p>
+    </div>
+    <nav class="pied-col" aria-labelledby="pied-site">
+      <h2 id="pied-site">Télia</h2>
+      <a href="../#comment">Comment ça marche</a>
+      <a href="../#restaurants">Restaurants</a>
+      <a href="../restaurant/">Inscrire mon restaurant</a>
+      <a href="../#livreurs">Livreurs</a>
+      <a href="../#questions">Questions</a>
+    </nav>
+    <nav class="pied-col" aria-labelledby="pied-infos">
+      <h2 id="pied-infos">Informations</h2>
+      <a href="../confidentialite/">Politique de confidentialité</a>
+      <a href="../suppression-compte/">Supprimer mon compte</a>
+      <a href="../mentions-legales/">Mentions légales</a>
+    </nav>
+    <div class="pied-col">
+      <h2>Contact</h2>
+      <a class="lien-whatsapp" href="https://wa.me/22373787980" data-texte="Bonjour Télia, j'ai une question.">WhatsApp : +223&nbsp;73&nbsp;78&nbsp;79&nbsp;80</a>
+      <a href="mailto:contact@telia-mali.com">E-mail : contact@telia-mali.com</a>
+      <span>Bamako, Mali</span>
+    </div>
+  </div>
+  <div class="conteneur pied-bas">
+    <span>© <span data-annee>2026</span> Télia · <span class="insecable">RCCM ML-BKO-01-2026-A-06970</span> · <span class="insecable">NIF 025061470F</span></span>
+    <span>Site v12</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    function element(id) { return document.getElementById(id); }
+    function montrer(id, adresse) {
+      var e = element(id), badge = e.querySelector('img');
+      if (badge) badge.loading = 'eager'; // chargé avant de partir dans le magasin
+      e.href = adresse;
+      e.hidden = false;
+    }
+    // Sur un téléphone, son magasin ; sur un ordinateur, les deux.
+    var ouverts = [];
+    if (LIEN_APP_STORE && !android) ouverts.push(['app-store', LIEN_APP_STORE]);
+    if (LIEN_PLAY_STORE && !iphone) ouverts.push(['google-play', LIEN_PLAY_STORE]);
+    if (ouverts.length) {
+      element('titre').textContent = "Téléchargez l'application Télia";
+      element('texte').textContent = android || iphone ? "C'est gratuit." : "C'est gratuit, sur votre téléphone.";
+      document.title = "Téléchargez l'application Télia";
+      ouverts.forEach(function (m) { montrer(m[0], m[1]); });
+      element('magasins').hidden = false;
+      element('marques').hidden = false;
+      element('prevenu').hidden = true;
+    }
+  })();
+</script>
+<script src="../assets/site.js?v=12" defer></script>
+</body>
+</html>
