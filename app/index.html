@@ -24,10 +24,16 @@
      directe, sans détour). Toujours modifier les deux ensemble : tool/site_web/verifier_site.js les compare.
      Les liens « ../ » marchent depuis les deux adresses. Le haut reprend celui de l'accueil (taches, trame, téléphones). -->
 <script>
-  // LE JOUR DU LANCEMENT : mettre l'adresse d'un magasin dès que Télia y est ouverte à tout le monde
-  // (les mêmes que GOOGLE_PLAY et APP_STORE de la page /r/). Tant que c'est vide, la page dit « bientôt ».
-  var LIEN_PLAY_STORE = ''; // 'https://play.google.com/store/apps/details?id=com.teliamali.app'
+  // LES MAGASINS, EN 2 TEMPS (tant que tout est vide, la page dit « bientôt ») :
+  // 1. DÉBUT DE LA PRÉINSCRIPTION SUR GOOGLE PLAY : l'adresse de Google Play dans LIEN_PLAY_STORE ET
+  //    PREINSCRIPTION_GOOGLE_PLAY = true. Un Android part sur Google Play (pré-inscription). /r/ reste vide.
+  // 2. LE JOUR DU LANCEMENT : PREINSCRIPTION_GOOGLE_PLAY = false, et l'adresse de chaque magasin où Télia se télécharge
+  //    (les mêmes que GOOGLE_PLAY et APP_STORE de la page /r/, remplies le même jour).
+  var LIEN_PLAY_STORE = 'https://play.google.com/store/apps/details?id=com.teliamali.app'; // préinscription ouverte le 26/12/2026
   var LIEN_APP_STORE = '';  // 'https://apps.apple.com/app/id6841678784'
+  // Pendant la préinscription sur Google Play : son adresse dans LIEN_PLAY_STORE ET true ici.
+  // Le jour du lancement (l'appli se télécharge) : remettre false.
+  var PREINSCRIPTION_GOOGLE_PLAY = true;
 
   var android = /Android/i.test(navigator.userAgent);
   var iphone = /iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -107,6 +113,7 @@
         <div class="magasins entree" style="--i:4" id="magasins" hidden>
           <a id="app-store" hidden><img src="../assets/img/badge-app-store.svg" alt="Télécharger dans l'App Store" width="190" height="60" loading="lazy"></a>
           <a id="google-play" hidden><img src="../assets/img/badge-google-play.svg" alt="Disponible sur Google Play" width="202" height="60" loading="lazy"></a>
+          <a id="google-play-preinscription" hidden><img src="../assets/img/badge-google-play-preinscription.png" alt="Se préinscrire sur Google Play" width="189" height="56" loading="lazy"></a>
         </div>
         <div class="heros-actions app-actions entree" style="--i:4">
           <a class="bouton bouton-principal" id="prevenu" href="../#formulaire-prevenu">Être prévenu <svg class="icone icone-fleche" aria-hidden="true"><use href="#i-fleche"/></svg></a>
@@ -173,8 +180,8 @@
     </nav>
     <div class="pied-col">
       <h2>Contact</h2>
-      <a class="lien-whatsapp" href="https://wa.me/22373787980" data-texte="Bonjour Télia, j'ai une question.">WhatsApp : +223&nbsp;73&nbsp;78&nbsp;79&nbsp;80</a>
-      <a href="mailto:contact@telia-mali.com">E-mail : contact@telia-mali.com</a>
+      <a class="lien-whatsapp" href="https://wa.me/22373787980" data-texte="Bonjour Télia, j'ai une question.">WhatsApp&nbsp;: +223&nbsp;73&nbsp;78&nbsp;79&nbsp;80</a>
+      <a href="mailto:contact@telia-mali.com">E-mail&nbsp;: contact@telia-mali.com</a>
       <span>Bamako, Mali</span>
     </div>
   </div>
@@ -205,15 +212,35 @@
       }
       return;
     }
+    ouverts.forEach(function (m) { montrer(m[0], m[1]); });
+    element('magasins').hidden = false;
+    element('marques').hidden = false;
+    // Préinscription : la page de Télia sur Google Play est publique, mais l'appli ne s'installe pas encore. Rien ne
+    // dit « Téléchargez » pour Google Play. Sur un ordinateur, « Être prévenu » reste pour qui attend l'App Store.
+    // Le badge « DISPONIBLE SUR Google Play » serait faux tant que l'appli ne s'installe pas. À sa place, le badge
+    // OFFICIEL de Google pour la pré-inscription, en français (« SE PRÉINSCRIRE SUR Google Play », image fournie par Google,
+    // à ne jamais modifier). Pas de logo Google Play seul : les règles de Google l'interdisent hors de ses badges.
+    if (PREINSCRIPTION_GOOGLE_PLAY && LIEN_PLAY_STORE && !iphone) {
+      element('google-play').hidden = true;
+      montrer('google-play-preinscription', LIEN_PLAY_STORE);
+      if (android) {
+        element('titre').textContent = document.title = 'Pré-inscription sur Google Play';
+        element('texte').textContent = "C'est gratuit. Le jour de l'ouverture, Google vous prévient.";
+      } else if (LIEN_APP_STORE) {
+        element('titre').textContent = document.title = "Téléchargez l'application Télia";
+        element('texte').textContent = "Déjà sur l'App Store. Pré-inscription sur Google Play.";
+      } else {
+        element('texte').textContent = "Pré-inscription sur Google Play. Bientôt sur l'App Store.";
+      }
+      element('prevenu').hidden = android || !!LIEN_APP_STORE;
+      return;
+    }
     var unSeul = !android && !iphone && !(LIEN_PLAY_STORE && LIEN_APP_STORE);
     element('titre').textContent = "Téléchargez l'application Télia";
     element('texte').textContent = android || iphone ? "C'est gratuit."
       : unSeul ? (LIEN_PLAY_STORE ? "Déjà sur Google Play. Bientôt sur l'App Store." : "Déjà sur l'App Store. Bientôt sur Google Play.")
       : "C'est gratuit, sur votre téléphone.";
     document.title = "Téléchargez l'application Télia";
-    ouverts.forEach(function (m) { montrer(m[0], m[1]); });
-    element('magasins').hidden = false;
-    element('marques').hidden = false;
     element('prevenu').hidden = !unSeul;
   })();
 </script>
