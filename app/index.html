@@ -224,8 +224,9 @@
       element('google-play').hidden = true;
       montrer('google-play-preinscription', LIEN_PLAY_STORE);
       if (android) {
-        element('titre').textContent = document.title = 'Pré-inscription sur Google Play';
-        element('texte').textContent = "C'est gratuit. Le jour de l'ouverture, Google vous prévient.";
+        // Le titre et l'onglet gardent « L'application Télia arrive bientôt » : Google ne veut pas que sa marque soit le
+        // texte le plus visible d'une page (le patron, 26/12/2026 : « Oui, change-le »).
+        element('texte').textContent = "Pré-inscription sur Google Play. C'est gratuit. Le jour de l'ouverture, Google vous prévient.";
       } else if (LIEN_APP_STORE) {
         element('titre').textContent = document.title = "Téléchargez l'application Télia";
         element('texte').textContent = "Déjà sur l'App Store. Pré-inscription sur Google Play.";
