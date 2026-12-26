@@ -24,6 +24,17 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="assets/img/ecran-accueil-480.webp" imagesrcset="assets/img/ecran-accueil-480.webp 480w, assets/img/ecran-accueil-720.webp 720w" imagesizes="(min-width: 1000px) 262px, (min-width: 600px) 234px, 188px">
 <link rel="stylesheet" href="assets/site.css?v=12">
+<style>
+  /* Pré-inscription sur Google Play (26/12/2026), dans « Être prévenu ». Badge officiel de Google, jamais modifié. */
+  .preinscription-accueil { margin-top: 28px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .14); }
+  .preinscription-accueil > p { color: rgba(232, 243, 236, .9); font-size: 16px; }
+  .magasins-accueil { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 14px; }
+  .magasins-accueil a { display: block; line-height: 0; }
+  .magasins-accueil img { display: block; width: auto; height: 56px; }
+  .magasins-accueil .bientot { margin-top: 0; padding: 0; background: none; box-shadow: none; }
+  .sans-coupure { white-space: nowrap; }
+  .preinscription-accueil .marques-accueil { margin-top: 14px; color: rgba(232, 243, 236, .7); font-size: 12.5px; line-height: 1.5; }
+</style>
 <!-- Apparitions au défilement : si site.js ne s'est pas lancé 3 s après, tout s'affiche sans animation. -->
 <script>(function (r) { r.classList.add('js'); setTimeout(function () { if (!window.teliaSitePret) { window.teliaSiteAbandon = true; r.classList.remove('js'); } }, 3000); })(document.documentElement);</script>
 <script type="application/ld+json">
@@ -412,7 +423,7 @@
           <div class="tuile"><span class="pastille-icone rouge"><svg class="icone" aria-hidden="true"><use href="#i-coeur"/></svg></span><strong>Pourboires</strong><span>Ils sont pour vous, en entier.</span></div>
           <div class="tuile"><span class="pastille-icone orange"><svg class="icone" aria-hidden="true"><use href="#i-cadeau"/></svg></span><strong>Équipement offert</strong><span>Casque, sac isotherme et support de téléphone.</span></div>
         </div>
-        <a class="bouton bouton-principal" href="#prevenu" data-role="livreur">Devenir livreur <svg class="icone icone-fleche" aria-hidden="true"><use href="#i-fleche"/></svg></a>
+        <a class="bouton bouton-principal" href="#formulaire-prevenu" data-role="livreur">Devenir livreur <svg class="icone icone-fleche" aria-hidden="true"><use href="#i-fleche"/></svg></a>
       </div>
     </div>
   </section>
@@ -427,7 +438,7 @@
       <div class="questions" data-revele>
         <details class="question">
           <summary>Quand pourrai-je commander avec Télia&nbsp;?<span class="plus" aria-hidden="true"></span></summary>
-          <div class="reponse"><p>Très bientôt. Laissez votre numéro plus bas&nbsp;: nous vous prévenons dès l'ouverture.</p></div>
+          <div class="reponse"><p>Très bientôt. Sur un téléphone Android, la <a href="https://play.google.com/store/apps/details?id=com.teliamali.app"><span class="sans-coupure">pré-inscription</span> sur Google&nbsp;Play</a> est déjà ouverte. C'est gratuit. Le jour de l'ouverture, Google vous prévient.</p><p>Sur iPhone, laissez votre numéro plus bas&nbsp;: nous vous prévenons dès l'ouverture.</p></div>
         </details>
         <details class="question">
           <summary>Comment payer ma commande&nbsp;?<span class="plus" aria-hidden="true"></span></summary>
@@ -482,12 +493,21 @@
             <li><span class="coche"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg></span>Votre message part sur WhatsApp.</li>
             <li><span class="coche"><svg class="icone" aria-hidden="true"><use href="#i-coche"/></svg></span>Ce site n'enregistre rien.</li>
           </ul>
+          <!-- LE JOUR DU LANCEMENT sur Google Play : ce bloc et la réponse « Quand pourrai-je commander » parlent de
+               pré-inscription. Les remplacer (badge officiel « Disponible sur Google Play », assets/img/badge-google-play.svg). -->
+          <div class="preinscription-accueil" id="preinscription">
+            <p>Sur un téléphone Android, la <span class="sans-coupure">pré-inscription</span> sur Google&nbsp;Play est ouverte. Le jour de l'ouverture, Google vous prévient.</p>
+            <div class="magasins-accueil">
+              <a href="https://play.google.com/store/apps/details?id=com.teliamali.app"><img src="assets/img/badge-google-play-preinscription.png" alt="Se préinscrire sur Google Play" width="189" height="56" loading="lazy"></a>
+              <p class="bientot"><svg class="icone" aria-hidden="true"><use href="#i-mobile"/></svg>Bientôt sur l'App Store</p>
+            </div>
+            <p class="marques-accueil">Google Play et le logo Google Play sont des marques de Google LLC.</p>
+          </div>
           <div class="contact-direct">
             <p>Une question&nbsp;? Écrivez-nous sur WhatsApp ou par e-mail.</p>
             <a class="lien-whatsapp" href="https://wa.me/22373787980" data-texte="Bonjour Télia, j'ai une question."><svg class="icone" aria-hidden="true"><use href="#i-message"/></svg>+223&nbsp;73&nbsp;78&nbsp;79&nbsp;80</a>
             <div><a class="lien-email" href="mailto:contact@telia-mali.com"><svg class="icone" aria-hidden="true"><use href="#i-enveloppe"/></svg>contact@telia-mali.com</a></div>
           </div>
-          <p class="bientot"><svg class="icone" aria-hidden="true"><use href="#i-mobile"/></svg>Bientôt sur Google Play et l'App Store</p>
         </div>
 
         <form class="formulaire" id="formulaire-prevenu" novalidate>
